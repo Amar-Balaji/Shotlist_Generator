@@ -187,6 +187,7 @@ export async function POST(req: NextRequest) {
       ignored: P.ignored,
       packages: engine.countPackageIds(pkgRows),
       rows: shots.map((s) => rowFromShot(project, s)),
+      excludedItems: P.excludedItems,
     });
   } catch (exc) {
     return NextResponse.json({ detail: (exc as Error).message }, { status: 400 });

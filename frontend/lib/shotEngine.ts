@@ -161,6 +161,14 @@ interface PimRecord {
   kitOrder: string;
 }
 
+/** One PIM row skipped because ItemStatus wasn't N/C (buildable). */
+export interface ExcludedItem {
+  num: string;
+  type: string;
+  desc: string;
+  status: string;
+}
+
 export interface ParsedPIM {
   items: Record<string, PimRecord>;
   comps: Record<string, PimRecord>;
@@ -170,10 +178,22 @@ export interface ParsedPIM {
   series: string;
   excluded: number;
   ignored: number;
+  /** Details for excluded rows (status not N/C). Length matches `excluded`. */
+  excludedItems: ExcludedItem[];
 }
 
 function newParsedPIM(): ParsedPIM {
-  return { items: {}, comps: {}, kits: {}, all: {}, product: "", series: "", excluded: 0, ignored: 0 };
+  return {
+    items: {},
+    comps: {},
+    kits: {},
+    all: {},
+    product: "",
+    series: "",
+    excluded: 0,
+    ignored: 0,
+    excludedItems: [],
+  };
 }
 
 // Mirrors Python's int(str): the whole (trimmed) string must be a valid
@@ -220,6 +240,14 @@ export function parsePim(rows: PimRow[]): ParsedPIM {
     // as buildable rather than excluding everything by default.
     if (String(status).trim() && !buildStatus(status)) {
       P.excluded += 1;
+      if (num) {
+        P.excludedItems.push({
+          num,
+          type: type_ || "Item",
+          desc,
+          status: String(status).trim(),
+        });
+      }
       continue;
     }
 

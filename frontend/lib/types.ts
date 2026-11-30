@@ -33,6 +33,15 @@ export function isSupportedCategory(category: string): category is SupportedCate
   return (SUPPORTED_CATEGORIES as readonly string[]).includes(category);
 }
 export type AssetCategory = "2D Sweep" | "2D Lifestyle Shot" | "SW Package";
+
+/** PIM row skipped because ItemStatus wasn't N (New) or C (Current). */
+export interface ExcludedItem {
+  num: string;
+  type: string;
+  desc: string;
+  status: string;
+}
+
 export interface ShortlistRow {
   fileName: string;
   series: string;

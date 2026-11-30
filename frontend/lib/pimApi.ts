@@ -1,4 +1,4 @@
-import { EngineProject, SeriesType, ShortlistRow } from "./types";
+import { EngineProject, ExcludedItem, SeriesType, ShortlistRow } from "./types";
 import type { ParentMeta } from "./boardColumns";
 // Same-origin Next.js API routes — no separate backend to point at.
 const API_BASE = "";
@@ -28,6 +28,7 @@ interface ParsePimResponse {
   ignored: number;
   packages: number;
   rows: ShortlistRow[];
+  excludedItems?: ExcludedItem[];
 }
 export async function parsePimFile(
   file: File,

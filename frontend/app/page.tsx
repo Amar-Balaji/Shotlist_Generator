@@ -11,7 +11,7 @@ import Step4ShortlistTable from "../components/wizard/Step4ShortlistTable";
 import ShortlistBoard from "../components/wizard/ShortlistBoard";
 import Step5Download from "../components/wizard/Step5Download";
 import WizardLoading from "../components/wizard/WizardLoading";
-import { RequestCategory, SeriesType, ShortlistRow, toEngineProject } from "../lib/types";
+import { ExcludedItem, RequestCategory, SeriesType, ShortlistRow, toEngineProject } from "../lib/types";
 import type { ParentMeta } from "../lib/boardColumns";
 import { detectPim, parsePimFile } from "../lib/pimApi";
 type Step = 1 | 2 | 3 | 4 | 5;
@@ -30,6 +30,7 @@ export default function Page() {
   const [parentMeta, setParentMeta] = useState<Record<string, ParentMeta>>({});
   const [excluded, setExcluded] = useState(0);
   const [ignored, setIgnored] = useState(0);
+  const [excludedItems, setExcludedItems] = useState<ExcludedItem[]>([]);
   const [isParsing, setIsParsing] = useState(false);
   const [parseError, setParseError] = useState<string>("");
   const [celebrating, setCelebrating] = useState(false);
@@ -69,6 +70,7 @@ export default function Page() {
       setParentMeta({});
       setExcluded(result.excluded);
       setIgnored(result.ignored);
+      setExcludedItems(result.excludedItems ?? []);
       setStep(4);
     } catch (err) {
       setParseError(
@@ -94,6 +96,7 @@ export default function Page() {
     setParentMeta({});
     setExcluded(0);
     setIgnored(0);
+    setExcludedItems([]);
     setParseError("");
     setCelebrating(false);
     setStep(1);
@@ -159,6 +162,7 @@ export default function Page() {
           rows={rows}
           excluded={excluded}
           ignored={ignored}
+          excludedItems={excludedItems}
           parentMeta={parentMeta}
           onRowsChange={setRows}
           onParentMetaChange={setParentMeta}

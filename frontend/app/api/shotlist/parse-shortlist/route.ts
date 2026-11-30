@@ -67,5 +67,6 @@ export async function POST(req: NextRequest) {
     ignored: P.ignored,
     packages: 0,
     rows,
+    excludedItems: P.excludedItems,
   });
 }

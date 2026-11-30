@@ -15,8 +15,9 @@ import {
   Search,
   X,
 } from "lucide-react";
+import Lenis from "lenis";
 import "./shortlistBoard.css";
-import type { ShortlistRow } from "../../lib/types";
+import type { ExcludedItem, ShortlistRow } from "../../lib/types";
 import {
   ColDef,
   BOARD_PARENT_COLS,
@@ -54,11 +55,21 @@ function cloneRows(src: ShortlistRow[]): ShortlistRow[] {
   return src.map((r) => ({ ...r, fields: r.fields ? { ...r.fields } : {} }));
 }
 
-type Filter = "All" | "2D Sweep" | "2D Lifestyle Shot";
+function statusLabel(raw: string): string {
+  const s = (raw || "").trim().toUpperCase();
+  if (s === "N" || s === "NEW") return "New";
+  if (s === "C" || s === "CURRENT") return "Current";
+  if (s === "D" || s === "DISCONTINUED") return "Discontinued";
+  if (s === "O" || s === "OBSOLETE") return "Obsolete";
+  return raw || "—";
+}
+
+type Filter = "All" | "2D Sweep" | "2D Lifestyle Shot" | "Excluded";
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "All", label: "All" },
   { key: "2D Sweep", label: "2D Sweep" },
   { key: "2D Lifestyle Shot", label: "2D Lifestyle" },
+  { key: "Excluded", label: "Excluded" },
 ];
 
 interface BoardProps {
@@ -66,6 +77,7 @@ interface BoardProps {
   rows: ShortlistRow[];
   excluded: number;
   ignored: number;
+  excludedItems?: ExcludedItem[];
   parentMeta: Record<string, ParentMeta>;
   onRowsChange: (rows: ShortlistRow[]) => void;
   onParentMetaChange: (meta: Record<string, ParentMeta>) => void;
@@ -292,6 +304,7 @@ export default function ShortlistBoard({
   rows,
   excluded,
   ignored,
+  excludedItems = [],
   parentMeta,
   onRowsChange,
   onParentMetaChange,
@@ -299,6 +312,114 @@ export default function ShortlistBoard({
   onSubmit,
 }: BoardProps) {
   const ctx = useMemo(() => makeCtx(seriesNo), [seriesNo]);
+
+  // ---- Scrolling ----
+  // Board gets Lenis for smooth VERTICAL row scrolling only.
+  // Horizontal scroll is kept in lock-step between the parent board and every
+  // open child (subwrap) table: scrolling either one — parent or child — moves
+  // both together, instead of each table scrolling independently.
+  const boardElRef = useRef<HTMLDivElement | null>(null);
+  const subElsRef = useRef<Map<string, HTMLDivElement>>(new Map());
+  const scrollHandlersRef = useRef<Map<HTMLDivElement, () => void>>(new Map());
+  const syncingRef = useRef(false);
+
+  const syncScrollLeft = useCallback((source: HTMLDivElement, left: number) => {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    const board = boardElRef.current;
+    if (board && board !== source && board.scrollLeft !== left) board.scrollLeft = left;
+    subElsRef.current.forEach((el) => {
+      if (el !== source && el.scrollLeft !== left) el.scrollLeft = left;
+    });
+    syncingRef.current = false;
+  }, []);
+
+  const setBoardRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      const prevEl = boardElRef.current;
+      if (prevEl) {
+        const prevHandler = scrollHandlersRef.current.get(prevEl);
+        if (prevHandler) prevEl.removeEventListener("scroll", prevHandler);
+        scrollHandlersRef.current.delete(prevEl);
+      }
+      const prevLenis = (setBoardRef as any)._rec as { lenis: Lenis; raf: number } | undefined;
+      if (prevLenis) {
+        cancelAnimationFrame(prevLenis.raf);
+        prevLenis.lenis.destroy();
+        (setBoardRef as any)._rec = undefined;
+      }
+      boardElRef.current = el;
+      if (!el) return;
+      const content = el.firstElementChild as HTMLElement | null;
+      if (content) {
+        const lenis = new Lenis({
+          wrapper: el,
+          content,
+          eventsTarget: el,
+          orientation: "vertical",
+          gestureOrientation: "vertical",
+          smoothWheel: true,
+          syncTouch: true,
+          autoResize: true,
+        });
+        const rec = { lenis, raf: 0 };
+        const loop = (time: number) => {
+          lenis.raf(time);
+          rec.raf = requestAnimationFrame(loop);
+        };
+        rec.raf = requestAnimationFrame(loop);
+        (setBoardRef as any)._rec = rec;
+      }
+      const onScroll = () => syncScrollLeft(el, el.scrollLeft);
+      el.addEventListener("scroll", onScroll, { passive: true });
+      scrollHandlersRef.current.set(el, onScroll);
+    },
+    [syncScrollLeft],
+  );
+
+  const subRefCallbacks = useRef<Map<string, (el: HTMLDivElement | null) => void>>(new Map());
+
+  const getSubRef = useCallback(
+    (key: string) => {
+      let cb = subRefCallbacks.current.get(key);
+      if (cb) return cb;
+      cb = (el: HTMLDivElement | null) => {
+        const prevEl = subElsRef.current.get(key);
+        if (prevEl) {
+          const prevHandler = scrollHandlersRef.current.get(prevEl);
+          if (prevHandler) prevEl.removeEventListener("scroll", prevHandler);
+          scrollHandlersRef.current.delete(prevEl);
+          subElsRef.current.delete(key);
+        }
+        if (!el) return;
+        // Open at the same horizontal offset the board (and other children) are at.
+        const board = boardElRef.current;
+        if (board) el.scrollLeft = board.scrollLeft;
+        const onScroll = () => syncScrollLeft(el as HTMLDivElement, (el as HTMLDivElement).scrollLeft);
+        el.addEventListener("scroll", onScroll, { passive: true });
+        subElsRef.current.set(key, el);
+        scrollHandlersRef.current.set(el, onScroll);
+      };
+      subRefCallbacks.current.set(key, cb);
+      return cb;
+    },
+    [syncScrollLeft],
+  );
+
+  useEffect(() => {
+    return () => {
+      scrollHandlersRef.current.forEach((handler, el) => el.removeEventListener("scroll", handler));
+      scrollHandlersRef.current.clear();
+      subElsRef.current.clear();
+      const prev = (setBoardRef as any)._rec as { lenis: Lenis; raf: number } | undefined;
+      if (prev) {
+        cancelAnimationFrame(prev.raf);
+        prev.lenis.destroy();
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState<Filter>("All");
   const [search, setSearch] = useState("");
@@ -376,8 +497,11 @@ export default function ShortlistBoard({
     return { sw, ls };
   }, [liveRows]);
 
+  const showExcluded = filter === "Excluded";
+
   const q = search.trim().toLowerCase();
   const view = useMemo(() => {
+    if (showExcluded) return [];
     return groups
       .map((g) => {
         const keep = g.indices.filter((idx) => {
@@ -389,7 +513,20 @@ export default function ShortlistBoard({
         return { g, keep };
       })
       .filter(({ g, keep }) => keep.length > 0 || (!q && filter === "All" && g.indices.length === 0));
-  }, [groups, liveRows, filter, q]);
+  }, [groups, liveRows, filter, q, showExcluded]);
+
+  const excludedView = useMemo(() => {
+    if (!showExcluded) return [];
+    return excludedItems.filter((it) => {
+      if (!q) return true;
+      return (
+        it.num.toLowerCase().includes(q) ||
+        it.desc.toLowerCase().includes(q) ||
+        it.status.toLowerCase().includes(q) ||
+        it.type.toLowerCase().includes(q)
+      );
+    });
+  }, [showExcluded, excludedItems, q]);
 
   const metaOf = (p: string) => liveMeta[p] ?? emptyMeta();
   const setMeta = (p: string, patch: (m: ParentMeta) => ParentMeta) =>
@@ -506,6 +643,10 @@ export default function ShortlistBoard({
   const EDIT_COL = 104;
   const SUB_EDIT_COL = 76;
   const DEL_COL = 40;
+  // Minimum width of the trailing empty "filler" column on the parent table
+  // (see parentGrid below) so it still reads as a real bordered column even
+  // when there's little/no leftover space to stretch into.
+  const TAIL_COL = 40;
 
   // Always derive tracks from BOARD_PARENT_COLS length so header cell count == body cell count.
   const parentWidthsAligned = useMemo(
@@ -524,19 +665,50 @@ export default function ShortlistBoard({
     () => parentWidthsAligned.map((w) => `${w}px`).join(" "),
     [parentWidthsAligned]
   );
-  const parentGrid = useMemo(() => `${EDIT_COL}px ${parentTrack}`, [parentTrack]);
+  // Trailing flexible column: when the board is wider than the table content,
+  // this stretches to fill the leftover space with one more bordered (empty)
+  // column instead of leaving a blank, column-less strip after the last header.
+  const parentGrid = useMemo(
+    () => `${EDIT_COL}px ${parentTrack} minmax(${TAIL_COL}px, 1fr)`,
+    [parentTrack]
+  );
   const parentTableWidth = useMemo(
-    () => EDIT_COL + parentWidthsAligned.reduce((a, b) => a + b, 0),
+    () => EDIT_COL + parentWidthsAligned.reduce((a, b) => a + b, 0) + TAIL_COL,
     [parentWidthsAligned]
   );
   const subTrack = useMemo(
     () => subWidthsAligned.map((w) => `${w}px`).join(" "),
     [subWidthsAligned]
   );
-  const subGrid = useMemo(() => `${SUB_EDIT_COL}px ${subTrack} ${DEL_COL}px`, [subTrack]);
+  // DEL_COL itself stretches to absorb leftover board width (same reasoning
+  // as parentGrid's trailing track), so it continues to double as the delete
+  // button column while also closing the gap after the last real column.
+  const subGrid = useMemo(
+    () => `${SUB_EDIT_COL}px ${subTrack} minmax(${DEL_COL}px, 1fr)`,
+    [subTrack]
+  );
   const subTableWidth = useMemo(
     () => SUB_EDIT_COL + subWidthsAligned.reduce((a, b) => a + b, 0) + DEL_COL,
     [subWidthsAligned]
+  );
+  // Parent rows and child (sub) rows scroll together inside the SAME .bd-board
+  // scroll container, so they must all share one common total width — otherwise
+  // whichever table has fewer columns (usually the parent) ends its row short
+  // while the board keeps scrolling to match the wider table, exposing raw
+  // white background past the end of the shorter row. Use the wider of the
+  // two natural totals (or 100% of the board, whichever is larger) for both,
+  // so every row's trailing filler column absorbs exactly the same leftover
+  // space and both tables' right edges line up.
+  const sharedTableWidth = useMemo(
+    () => Math.max(parentTableWidth, subTableWidth),
+    [parentTableWidth, subTableWidth]
+  );
+  // Use width:100% + min-width (not the CSS max() function) — more reliably
+  // fills every last pixel of the board's content box, including whatever
+  // the browser reserves for its own scrollbar gutter, across browsers.
+  const tableWidthStyle = useMemo(
+    () => ({ width: "100%", minWidth: sharedTableWidth }),
+    [sharedTableWidth]
   );
 
   return (
@@ -582,7 +754,12 @@ export default function ShortlistBoard({
             <div className="stat-box-l">2D Lifestyle</div>
           </div>
           {excluded > 0 && (
-            <div className="stat-box stat-box-warn">
+            <div
+              className={`stat-box stat-box-warn ${filter === "Excluded" ? "stat-box-active" : ""}`}
+              role="button"
+              onClick={() => setFilter(filter === "Excluded" ? "All" : "Excluded")}
+              title="Show excluded items"
+            >
               <div className="stat-box-n">{excluded}</div>
               <div className="stat-box-l">Excluded</div>
             </div>
@@ -591,22 +768,29 @@ export default function ShortlistBoard({
 
         <div className="shortlist-toolbar">
           <div className="filter-chips">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                className={`filter-chip ${filter === f.key ? "active" : ""}`}
-                onClick={() => setFilter(f.key)}
-              >
-                {f.label}
-              </button>
-            ))}
-            <button type="button" className="filter-chip" onClick={() => setExpanded(new Set(groups.map((g) => g.parent)))}>
-              Expand all
-            </button>
-            <button type="button" className="filter-chip" onClick={() => setExpanded(new Set())}>
-              Collapse all
-            </button>
+            {FILTERS.map((f) => {
+              if (f.key === "Excluded" && excluded <= 0) return null;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  className={`filter-chip ${filter === f.key ? "active" : ""}${f.key === "Excluded" ? " filter-chip-warn" : ""}`}
+                  onClick={() => setFilter(f.key)}
+                >
+                  {f.key === "Excluded" ? `Excluded (${excluded})` : f.label}
+                </button>
+              );
+            })}
+            {!showExcluded && (
+              <>
+                <button type="button" className="filter-chip" onClick={() => setExpanded(new Set(groups.map((g) => g.parent)))}>
+                  Expand all
+                </button>
+                <button type="button" className="filter-chip" onClick={() => setExpanded(new Set())}>
+                  Collapse all
+                </button>
+              </>
+            )}
           </div>
           <div className="shortlist-toolbar-search">
             <div style={{ position: "relative" }}>
@@ -617,7 +801,7 @@ export default function ShortlistBoard({
               <input
                 className="shortlist-search"
                 style={{ paddingLeft: "1.8rem" }}
-                placeholder="Search item or shot name"
+                placeholder={showExcluded ? "Search excluded item, status, type…" : "Search item or shot name"}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -625,7 +809,63 @@ export default function ShortlistBoard({
           </div>
         </div>
 
-        {rows.length === 0 ? (
+        {showExcluded ? (
+          <div className="bd-wrap">
+            <div className="bd-group-title">
+              EXCLUDED — {ctx.series || "series"}
+              <span>
+                {excludedView.length}
+                {excludedItems.length !== excludedView.length ? ` of ${excludedItems.length}` : ""} items · status not N/C
+              </span>
+            </div>
+            {excludedItems.length === 0 ? (
+              <div className="empty-shortlist-note">
+                <p>
+                  <strong>No excluded item details.</strong>{" "}
+                  {excluded > 0
+                    ? `${excluded} row${excluded !== 1 ? "s were" : " was"} counted as excluded, but item numbers weren't available on those rows.`
+                    : "Nothing was excluded from this PIM export."}
+                </p>
+              </div>
+            ) : excludedView.length === 0 ? (
+              <p className="empty-row-note">No excluded items match this search.</p>
+            ) : (
+              <div className="bd-excluded-table-wrap">
+                <table className="bd-excluded-table">
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                      <th>PIM Status</th>
+                      <th>Reason</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {excludedView.map((it) => (
+                      <tr key={`${it.num}-${it.status}-${it.type}`}>
+                        <td className="bd-excluded-num">{it.num || "—"}</td>
+                        <td>{it.type || "—"}</td>
+                        <td className="bd-excluded-desc" title={it.desc}>
+                          {it.desc || "—"}
+                        </td>
+                        <td>
+                          <span className="bd-excluded-status">{statusLabel(it.status)}</span>
+                        </td>
+                        <td className="bd-excluded-reason">Not New / Current</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {ignored > 0 && (
+              <p className="bd-excluded-footnote">
+                Also ignored (noise / room bundles): <strong>{ignored}</strong>
+              </p>
+            )}
+          </div>
+        ) : rows.length === 0 ? (
           <div className="empty-shortlist-note">
             <p>
               <strong>No shots were generated.</strong>{" "}
@@ -643,14 +883,14 @@ export default function ShortlistBoard({
                 {groups.length} Items / {liveRows.length} Shotlists
               </span>
             </div>
-            <div className="bd-board">
+            <div className="bd-board" ref={setBoardRef}>
               <div
                 className="bd-table-lock"
-                style={{ width: parentTableWidth, minWidth: parentTableWidth }}
+                style={tableWidthStyle}
               >
                 <div
                   className="bd-row bd-head"
-                  style={{ gridTemplateColumns: parentGrid, width: parentTableWidth }}
+                  style={{ gridTemplateColumns: parentGrid, ...tableWidthStyle }}
                 >
                   <div className="bd-cell bd-sticky0 bd-actions-head">Edit</div>
                   {BOARD_PARENT_COLS.map((c, i) => {
@@ -668,6 +908,7 @@ export default function ShortlistBoard({
                       </div>
                     );
                   })}
+                  <div className="bd-cell" />
                 </div>
 
                 {view.map(({ g, keep }) => {
@@ -680,7 +921,7 @@ export default function ShortlistBoard({
                     <Fragment key={g.parent}>
                       <div
                         className={`bd-row bd-parent ${open ? "open" : ""} ${editingParentRow ? "bd-row-editing" : ""}`}
-                        style={{ gridTemplateColumns: parentGrid, width: parentTableWidth }}
+                        style={{ gridTemplateColumns: parentGrid, ...tableWidthStyle }}
                       >
                         <div className="bd-cell bd-sticky0 bd-row-actions">
                           <button
@@ -751,15 +992,19 @@ export default function ShortlistBoard({
                             </div>
                           );
                         })}
+                        <div className="bd-cell" />
                       </div>
 
                       {open && (
-                        <div className="bd-subwrap">
+                        <div className="bd-subwrap" ref={getSubRef(g.parent)}>
+                          {/* Opaque sticky spacer covering the indent under the parent's EDIT_COL —
+                              blocks scrolled columns from showing through to the left of Edit/Shotlist. */}
+                          <div className="bd-sub-pad" />
                           {/* One shared grid template on header + every child — no per-cell widths */}
-                          <div className="bd-sub" style={{ width: subTableWidth }}>
+                          <div className="bd-sub" style={tableWidthStyle}>
                             <div
                               className="bd-row bd-subhead"
-                              style={{ gridTemplateColumns: subGrid, width: subTableWidth }}
+                              style={{ gridTemplateColumns: subGrid, ...tableWidthStyle }}
                             >
                               <div className="bd-cell bd-sub-edit-head">Edit</div>
                               {SUB_COLS.map((c, i) => (
@@ -789,7 +1034,7 @@ export default function ShortlistBoard({
                                 <div
                                   key={s.kind === "shot" ? `s${s.idx}` : s.kind}
                                   className={`bd-row bd-subrow ${s.kind !== "shot" ? "fixed" : ""} ${editingSub ? "bd-row-editing" : ""}`}
-                                  style={{ gridTemplateColumns: subGrid, width: subTableWidth }}
+                                  style={{ gridTemplateColumns: subGrid, ...tableWidthStyle }}
                                 >
                                   <div className="bd-cell bd-sub-edit-cell">
                                     {!editingSub ? (
