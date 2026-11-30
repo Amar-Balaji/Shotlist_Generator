@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+**/.venv/
+**/venv/
+**/env/
+**/ENV/
+
+# Node / Next.js
+**/node_modules/
+.npm/
+**/.next/
+**/out/
+**/dist/
+**/build/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Generated / exports
+*.xlsx
+*.xls
+*.csv
+*.zip
+
+# Local reference data (PIM samples, golden regeneration inputs)
+datas/
+Datas/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+!.env*.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local agent / extract scratch
+.claude/settings.local.json
+_shortlist_board_update/
+_shortlist_update/
+*.local.json

@@ -1,0 +1,660 @@
+/* ---- Step 4 SHORTLIST board (Monday-style, Ashley colours) ----
+   Uses the palette variables from globals.css (--ink, --sand, --line,
+   --ashley-orange ...). Imported only by ShortlistBoard.tsx. */
+
+.bd-panel {
+  max-width: 1180px;
+}
+
+.bd-wrap {
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.bd-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ashley-orange-deep);
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.bd-group-title span {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.bd-board {
+  overflow: auto;
+  max-height: 70vh;
+  font-size: 0.82rem;
+}
+
+.bd-table-lock {
+  /* Fixed total width from shared column tracks — header + body share one ruler */
+  box-sizing: border-box;
+}
+
+.bd-row {
+  display: grid;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--line);
+  /* grid-template-columns set inline from one shared track — header + body identical */
+  width: max-content;
+}
+
+.bd-cell {
+  box-sizing: border-box;
+  /* CRITICAL: default min-width:auto lets content blow past fixed tracks and
+     misalign header vs children (SHOTLIST / ASSIGNED TO). Force track size. */
+  min-width: 0 !important;
+  max-width: none;
+  width: auto;
+  min-height: 38px;
+  padding: 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* header */
+.bd-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--sand);
+  border-bottom: 1.5px solid var(--ink);
+}
+.bd-head .bd-cell {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: var(--sand);
+  text-overflow: ellipsis;
+  overflow: hidden;
+  /* header cells are NOT sticky — sticky Item was painting over PM */
+  position: relative;
+  z-index: 1;
+}
+.bd-head-label {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.bd-head .bd-head-pm {
+  justify-content: center;
+}
+.bd-head .bd-head-pm .bd-head-label {
+  text-align: center;
+  overflow: visible;
+}
+
+/* sticky Edit + Item on BODY rows only (not header) */
+.bd-parent .bd-sticky0,
+.bd-row:not(.bd-head) .bd-sticky0 {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #ffffff;
+  border-left: 4px solid var(--ashley-orange);
+  overflow: hidden;
+}
+.bd-parent.open .bd-sticky0,
+.bd-parent:hover .bd-sticky0 {
+  background: #fff6ea;
+}
+.bd-parent .bd-sticky1,
+.bd-row:not(.bd-head) .bd-sticky1 {
+  position: sticky;
+  left: 104px; /* matches EDIT_COL */
+  z-index: 2;
+  background: #ffffff;
+  justify-content: flex-start;
+  overflow: hidden;
+  box-shadow: 1px 0 0 0 var(--line);
+}
+.bd-parent.open .bd-sticky1,
+.bd-parent:hover .bd-sticky1 {
+  background: #fff6ea;
+}
+/* header Edit / Item stay normal grid cells so PM stays visible */
+.bd-head .bd-sticky0,
+.bd-head .bd-sticky1 {
+  position: relative;
+  left: auto;
+  z-index: 1;
+  box-shadow: none;
+  background: var(--sand);
+  border-left: none;
+}
+.bd-head .bd-sticky0 {
+  border-left: 4px solid var(--ashley-orange);
+}
+.bd-actions-head {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  justify-content: center;
+}
+.bd-row-actions {
+  gap: 0.35rem;
+  justify-content: center;
+  padding: 0 0.35rem;
+  flex-wrap: nowrap;
+}
+.bd-row-edit,
+.bd-row-confirm,
+.bd-row-cancel {
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 7px;
+  padding: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+.bd-row-edit:hover:not(:disabled) {
+  color: var(--ashley-orange-deep);
+  border-color: var(--ashley-orange);
+  background: #fff6ea;
+}
+.bd-row-edit:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.bd-row-edit-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.bd-row-confirm {
+  color: #ffffff;
+  background: var(--success, #3f9142);
+  border-color: #2f6e32;
+}
+.bd-row-confirm:hover {
+  filter: brightness(0.95);
+}
+.bd-row-cancel {
+  background: #ffffff;
+}
+.bd-row-cancel:hover {
+  color: var(--danger, #c73f3f);
+  border-color: var(--danger, #c73f3f);
+  background: #fbeaea;
+}
+.bd-row-editing,
+.bd-row-editing .bd-sticky0,
+.bd-row-editing .bd-sticky1 {
+  background: #fff6ea;
+}
+.bd-edit-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.bd-edit-hint strong {
+  color: var(--ashley-orange-deep);
+  font-family: var(--font-mono);
+}
+.bd-head .bd-sticky0,
+.bd-head .bd-sticky1 {
+  z-index: 5;
+}
+
+/* parent rows */
+.bd-parent {
+  background: #ffffff;
+}
+.bd-parent .bd-sticky0,
+.bd-parent .bd-sticky1 {
+  background: #ffffff;
+}
+.bd-parent:hover,
+.bd-parent:hover .bd-sticky0,
+.bd-parent:hover .bd-sticky1 {
+  background: #fff6ea;
+}
+.bd-parent.open,
+.bd-parent.open .bd-sticky0,
+.bd-parent.open .bd-sticky1 {
+  background: #fff6ea;
+}
+
+.bd-toggle {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+.bd-toggle:hover {
+  background: var(--sand);
+}
+.bd-toggle:focus-visible {
+  outline: 2px solid var(--ashley-orange);
+}
+
+.bd-name {
+  gap: 0.5rem;
+}
+.bd-name-text {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+.bd-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  background: var(--sand);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+/* subitems — header + every child share ONE grid template (set inline) */
+.bd-subwrap {
+  box-sizing: border-box;
+  padding: 0.6rem 0 0.9rem 104px; /* align under parent EDIT_COL */
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+  overflow-x: auto;
+}
+.bd-sub {
+  box-sizing: border-box;
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--ashley-orange);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  /* total width set inline from subTableWidth so header ruler = body ruler */
+  width: max-content;
+}
+.bd-subhead,
+.bd-subrow {
+  /* same template string applied inline — do not override tracks here */
+  box-sizing: border-box;
+}
+.bd-subhead {
+  background: var(--sand);
+}
+.bd-subhead .bd-cell {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  background: var(--sand);
+}
+/* First data column (SHOTLIST) after Edit — no sticky left that fights tracks */
+.bd-sticky-sub {
+  justify-content: flex-start;
+  background: inherit;
+}
+.bd-subrow {
+  background: #ffffff;
+}
+.bd-subrow:hover,
+.bd-subrow:hover .bd-sticky-sub {
+  background: #fff6ea;
+}
+.bd-subrow.fixed .bd-fixed-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+.bd-sub-edit-head,
+.bd-sub-edit-cell {
+  /* Edit track is part of the shared sub grid — keep confirm/cancel spaced */
+  justify-content: center;
+  padding: 0 0.3rem;
+  gap: 0.35rem;
+}
+
+/* inputs */
+.bd-input {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 6px;
+  padding: 0.3rem 0.4rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--ink);
+  text-align: center;
+}
+.bd-input:hover {
+  border-color: var(--line);
+  background: #ffffff;
+}
+.bd-input:focus-visible {
+  outline: 2px solid var(--ashley-orange);
+  border-color: var(--ashley-orange);
+  background: #ffffff;
+}
+.bd-shot-name {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--link);
+  text-align: left;
+}
+.bd-date {
+  font-size: 0.76rem;
+}
+.bd-num {
+  max-width: 70px;
+}
+
+/* pills */
+.bd-pill,
+.bd-pill-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 30px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.bd-pill-select {
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  text-align-last: center;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+}
+.bd-pill-select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.bd-pill-select option {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* person / Assigned To — centered in the column */
+.bd-cell-center {
+  justify-content: center;
+  text-align: center;
+}
+.bd-person {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+.bd-person-center {
+  justify-content: center;
+  text-align: center;
+}
+.bd-person-center .bd-input {
+  text-align: center;
+  max-width: 100%;
+}
+.bd-person-placeholder {
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+.bd-avatar {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ashley-orange);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bd-avatar.empty {
+  background: var(--sand);
+  color: var(--ink-soft);
+  border: 1px dashed var(--ink-soft);
+}
+.bd-person .bd-input {
+  text-align: center;
+}
+.bd-sub-edit-head {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  justify-content: center;
+}
+.bd-sub-edit-cell {
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+/* progress */
+.bd-progress {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bd-progress-fill {
+  height: 100%;
+  background: var(--success);
+}
+.bd-progress span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bd-link {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.bd-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+.bd-empty {
+  color: var(--ink-soft);
+}
+
+/* delete + add */
+.bd-del {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+.bd-del:hover {
+  color: var(--danger);
+  background: #fbeaea;
+}
+.bd-add {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  color: var(--ink-soft);
+}
+.bd-add-input {
+  max-width: 320px;
+  text-align: left;
+  border-color: var(--line);
+  background: #ffffff;
+}
+.bd-add-type {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.4rem;
+  font-family: inherit;
+  font-size: 0.8rem;
+  background: #ffffff;
+}
+.bd-add-btn {
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ashley-orange);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.25rem 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.bd-add-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bd-shot-name-ro {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--link);
+  text-align: left;
+  width: 100%;
+}
+.bd-person-readonly {
+  pointer-events: none;
+}
+
+/* ---- Excel-like column resizers ---- */
+.bd-head-cell,
+.bd-subhead .bd-head-cell {
+  position: relative;
+  padding-right: 0.35rem;
+}
+.bd-head-pm .bd-head-label {
+  /* short PM label must never collapse / get covered */
+  min-width: 1.5rem;
+  text-align: center;
+  visibility: visible;
+  opacity: 1;
+}
+.bd-col-resizer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 6;
+}
+.bd-col-resizer::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+.bd-col-resizer:hover::after,
+.bd-col-resizer:active::after {
+  background: var(--ashley-orange);
+}
+.bd-board.bd-resizing,
+.bd-board.bd-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* ---- Confirm changes modal ---- */
+.bd-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(32, 28, 24, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+.bd-confirm-modal {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem 1.15rem;
+  box-shadow: 0 18px 40px rgba(32, 28, 24, 0.18);
+}
+.bd-confirm-title {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.bd-confirm-body {
+  margin: 0 0 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.bd-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .bd-board {
+    max-height: none;
+  }
+}

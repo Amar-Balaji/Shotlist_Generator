@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: shotlist-pim-fetcher
+    runtime: docker
+    plan: free
+    rootDir: scraper
+    healthCheckPath: /health
+    envVars:
+      - key: INRIVER_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false   # set to your Vercel URL, e.g. https://shotlist.vercel.app

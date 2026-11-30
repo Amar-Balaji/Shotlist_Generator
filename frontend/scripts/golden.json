@@ -1,0 +1,2923 @@
+{
+ "Bedroom PIMS/B1010-PIM 1 (1).xlsx": {
+  "series": "B1010",
+  "category": "Bedroom",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 143,
+   "sha": "ec733bb01f70c289"
+  },
+  "agr": {
+   "n": 122,
+   "sha": "54498197b5ab60b5"
+  },
+  "diningNmi": {
+   "n": 80,
+   "sha": "6756855f11c58b9b"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 140,
+   "sha": "31073fa76bcfbe18"
+  },
+  "ebAgr": {
+   "n": 114,
+   "sha": "4e43bbd5129f84e5"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "dd610f86848a83d6"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "9543093433e8b457"
+  },
+  "hoNmi": {
+   "n": 40,
+   "sha": "a5e8243b6569e77f"
+  },
+  "hoAgr": {
+   "n": 32,
+   "sha": "e856019e0b28bd25"
+  },
+  "entNmi": {
+   "n": 190,
+   "sha": "3d8c4072dd5d033b"
+  },
+  "uphNmi": {
+   "n": 108,
+   "sha": "9cce42a598d89343"
+  },
+  "uphAgr": {
+   "n": 74,
+   "sha": "d91ae350e7070299"
+  }
+ },
+ "Bedroom PIMS/B1010_PKG_PIM.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 72,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Bedroom PIMS/B138-PIM.xlsx": {
+  "series": "B138",
+  "category": "Bedroom",
+  "excluded": 22,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 83,
+   "sha": "475f2c4bddbb7dec"
+  },
+  "agr": {
+   "n": 64,
+   "sha": "f294bbedffcf8540"
+  },
+  "diningNmi": {
+   "n": 40,
+   "sha": "520365c124c3a21b"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 76,
+   "sha": "0cfa6d3c74a7dcc4"
+  },
+  "ebAgr": {
+   "n": 56,
+   "sha": "fffda95f8b1fd603"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "1112ef4caed99704"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "f8c91b6a73d4879c"
+  },
+  "hoNmi": {
+   "n": 40,
+   "sha": "2842a4825c8bc923"
+  },
+  "hoAgr": {
+   "n": 32,
+   "sha": "25cb3ea7800938be"
+  },
+  "entNmi": {
+   "n": 145,
+   "sha": "7ae5a1f4263e1cf3"
+  },
+  "uphNmi": {
+   "n": 86,
+   "sha": "3582f2637cdaa998"
+  },
+  "uphAgr": {
+   "n": 49,
+   "sha": "57ca999464cdaae2"
+  }
+ },
+ "Bedroom PIMS/B200-PIM.xlsx": {
+  "series": "B200",
+  "category": "Bedroom",
+  "excluded": 22,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 233,
+   "sha": "1e99e675a10641d4"
+  },
+  "agr": {
+   "n": 196,
+   "sha": "b59cb4e786ef6f4b"
+  },
+  "diningNmi": {
+   "n": 136,
+   "sha": "f318df53fd08adc3"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 230,
+   "sha": "ee2384b147869434"
+  },
+  "ebAgr": {
+   "n": 188,
+   "sha": "cfbaa29fe5453850"
+  },
+  "tableNmi": {
+   "n": 49,
+   "sha": "649fb60ca0d44ce9"
+  },
+  "tableAgr": {
+   "n": 48,
+   "sha": "1ee034104050e0ff"
+  },
+  "hoNmi": {
+   "n": 80,
+   "sha": "6e1ac2c96550bd90"
+  },
+  "hoAgr": {
+   "n": 64,
+   "sha": "9e53b63f8ef2da9a"
+  },
+  "entNmi": {
+   "n": 315,
+   "sha": "3e1bbcff45b89728"
+  },
+  "uphNmi": {
+   "n": 180,
+   "sha": "df0ae8982edbe9c8"
+  },
+  "uphAgr": {
+   "n": 133,
+   "sha": "065aff59d3a791b3"
+  }
+ },
+ "Bedroom PIMS/B2405-PIM.xlsx": {
+  "series": "B2405",
+  "category": "Bedroom",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 175,
+   "sha": "f48152c221634448"
+  },
+  "agr": {
+   "n": 152,
+   "sha": "c754de7f3098541b"
+  },
+  "diningNmi": {
+   "n": 104,
+   "sha": "7820b681bbd5e4e8"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 172,
+   "sha": "11c4a7c3daf4416d"
+  },
+  "ebAgr": {
+   "n": 144,
+   "sha": "06158e2ef48efe05"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "be257723a2f39867"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "789513692efa9b88"
+  },
+  "hoNmi": {
+   "n": 40,
+   "sha": "04b1a19d4ffa2363"
+  },
+  "hoAgr": {
+   "n": 32,
+   "sha": "5449befb6359e12b"
+  },
+  "entNmi": {
+   "n": 225,
+   "sha": "c149fe3b9d77640a"
+  },
+  "uphNmi": {
+   "n": 126,
+   "sha": "98ea50c61a478af9"
+  },
+  "uphAgr": {
+   "n": 89,
+   "sha": "3bc8947625d62c1e"
+  }
+ },
+ "Bedroom PIMS/B3166-PIM.xlsx": {
+  "series": "B3166",
+  "category": "Bedroom",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 89,
+   "sha": "8305408d84ed4cbf"
+  },
+  "agr": {
+   "n": 64,
+   "sha": "c0e2769138548f38"
+  },
+  "diningNmi": {
+   "n": 40,
+   "sha": "e491e1c85a524052"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 80,
+   "sha": "e4e8d96358459571"
+  },
+  "ebAgr": {
+   "n": 56,
+   "sha": "2e7d5b2086749bdd"
+  },
+  "tableNmi": {
+   "n": 37,
+   "sha": "b09d4f099ad4210a"
+  },
+  "tableAgr": {
+   "n": 36,
+   "sha": "ecf6324a8f62c7d9"
+  },
+  "hoNmi": {
+   "n": 60,
+   "sha": "e98a6bb68fb0508e"
+  },
+  "hoAgr": {
+   "n": 48,
+   "sha": "7614aa850d02582d"
+  },
+  "entNmi": {
+   "n": 135,
+   "sha": "d307d31424b39d14"
+  },
+  "uphNmi": {
+   "n": 82,
+   "sha": "a1c6aa83a5860580"
+  },
+  "uphAgr": {
+   "n": 61,
+   "sha": "e0f51416462a6fbd"
+  }
+ },
+ "Bedroom PIMS/B4480-PIM.xlsx": {
+  "series": "B4480",
+  "category": "Bedroom",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 246,
+   "sha": "d0b0b53fbcfbf32c"
+  },
+  "agr": {
+   "n": 203,
+   "sha": "aa5104a95da75fa3"
+  },
+  "diningNmi": {
+   "n": 144,
+   "sha": "ab655b59ffa189ef"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 247,
+   "sha": "60d8dedafbbe987b"
+  },
+  "ebAgr": {
+   "n": 201,
+   "sha": "2b5931459b5ccf49"
+  },
+  "tableNmi": {
+   "n": 67,
+   "sha": "e6d8d3b4775f54d3"
+  },
+  "tableAgr": {
+   "n": 66,
+   "sha": "08dc09bec10c01c0"
+  },
+  "hoNmi": {
+   "n": 107,
+   "sha": "65ed0cbaf4bf1ea1"
+  },
+  "hoAgr": {
+   "n": 85,
+   "sha": "1bf2d0ffa080fef4"
+  },
+  "entNmi": {
+   "n": 320,
+   "sha": "5c4c4b4a02b2c407"
+  },
+  "uphNmi": {
+   "n": 185,
+   "sha": "281fc166d55f1d6d"
+  },
+  "uphAgr": {
+   "n": 156,
+   "sha": "cde48d48e6d12452"
+  }
+ },
+ "Bedroom PIMS/B771-PIM.xlsx": {
+  "series": "B771",
+  "category": "Bedroom",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"sys_fieldset = \\\"Bedroom\\\"\"}",
+  "nmi": {
+   "n": 108,
+   "sha": "d13dd8f2830d2acf"
+  },
+  "agr": {
+   "n": 89,
+   "sha": "83b5d8720985c121"
+  },
+  "diningNmi": {
+   "n": 56,
+   "sha": "b5587f0cb5c909ab"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 99,
+   "sha": "2945877069a01922"
+  },
+  "ebAgr": {
+   "n": 81,
+   "sha": "a2ae25dc9432cd84"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "d7f4706695fee596"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "e49fb7d699f5f134"
+  },
+  "hoNmi": {
+   "n": 40,
+   "sha": "ffac898352b5375f"
+  },
+  "hoAgr": {
+   "n": 32,
+   "sha": "a2ee600d17ea476c"
+  },
+  "entNmi": {
+   "n": 175,
+   "sha": "7ab2fe24e9251ee7"
+  },
+  "uphNmi": {
+   "n": 102,
+   "sha": "77914696eb1759f2"
+  },
+  "uphAgr": {
+   "n": 59,
+   "sha": "e65fd5f9b06d6e4d"
+  }
+ },
+ "Bedroom PIMS/Bedroom_Packages_List (1).xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 613,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Bedroom PKG PIMS/B1010-PKG-PIM.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 72,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Bedroom PKG PIMS/B138-PKG-PIM.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 52,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Dinning PIMS/D199-PIM.xlsx": {
+  "series": "D199",
+  "category": "Dining Room",
+  "excluded": 6,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 10,
+   "sha": "7cb6f4b62f90657d"
+  },
+  "agr": {
+   "n": 8,
+   "sha": "091e2eef89fedf65"
+  },
+  "diningNmi": {
+   "n": 28,
+   "sha": "39acdc425abff8f8"
+  },
+  "diningAgr": {
+   "n": 15,
+   "sha": "bbdcf538742baeee"
+  },
+  "ebNmi": {
+   "n": 10,
+   "sha": "7cb6f4b62f90657d"
+  },
+  "ebAgr": {
+   "n": 8,
+   "sha": "091e2eef89fedf65"
+  },
+  "tableNmi": {
+   "n": 13,
+   "sha": "45d3dd3df9c9d3e1"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "7eda8bfd29858aad"
+  },
+  "hoNmi": {
+   "n": 18,
+   "sha": "0e51e94863e58e22"
+  },
+  "hoAgr": {
+   "n": 15,
+   "sha": "cd14ac3da9def4cc"
+  },
+  "entNmi": {
+   "n": 25,
+   "sha": "132832292d0cc173"
+  },
+  "uphNmi": {
+   "n": 16,
+   "sha": "e99162eb0751c06a"
+  },
+  "uphAgr": {
+   "n": 17,
+   "sha": "74462cd2f228719f"
+  }
+ },
+ "Dinning PIMS/D262-PIM.xlsx": {
+  "series": "D262",
+  "category": "Dining Room",
+  "excluded": 2,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Dinning PIMS/D396-PIM.xlsx": {
+  "series": "D396",
+  "category": "Dining Room",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 62,
+   "sha": "07df2a3835c9ccf8"
+  },
+  "diningAgr": {
+   "n": 46,
+   "sha": "9b443edaa82ce2a1"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 37,
+   "sha": "3c65d9a9bab39d42"
+  },
+  "tableAgr": {
+   "n": 36,
+   "sha": "5da73907f5118f08"
+  },
+  "hoNmi": {
+   "n": 56,
+   "sha": "a9e15f6fa83d59e4"
+  },
+  "hoAgr": {
+   "n": 46,
+   "sha": "d4f634fccfe4146d"
+  },
+  "entNmi": {
+   "n": 60,
+   "sha": "8ae3041d2fb65ad8"
+  },
+  "uphNmi": {
+   "n": 42,
+   "sha": "13a503a73ea643cd"
+  },
+  "uphAgr": {
+   "n": 36,
+   "sha": "f27790d3d9f828bf"
+  }
+ },
+ "Dinning PIMS/D494-PIM.xlsx": {
+  "series": "D494",
+  "category": "Dining Room",
+  "excluded": 2,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Dinning PIMS/D546-PIM.xlsx": {
+  "series": "D546",
+  "category": "Dining Room",
+  "excluded": 8,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 10,
+   "sha": "583f0ad150e7d460"
+  },
+  "agr": {
+   "n": 8,
+   "sha": "a122d71d60151117"
+  },
+  "diningNmi": {
+   "n": 193,
+   "sha": "8ddd76b656505488"
+  },
+  "diningAgr": {
+   "n": 102,
+   "sha": "e34e2ae35b4a5d0e"
+  },
+  "ebNmi": {
+   "n": 10,
+   "sha": "583f0ad150e7d460"
+  },
+  "ebAgr": {
+   "n": 8,
+   "sha": "a122d71d60151117"
+  },
+  "tableNmi": {
+   "n": 91,
+   "sha": "9a8ee72251d0e986"
+  },
+  "tableAgr": {
+   "n": 90,
+   "sha": "54979d94d0eab4fc"
+  },
+  "hoNmi": {
+   "n": 148,
+   "sha": "9b801cf778dd70fd"
+  },
+  "hoAgr": {
+   "n": 119,
+   "sha": "e93a07af79437857"
+  },
+  "entNmi": {
+   "n": 175,
+   "sha": "7aae6b394754f462"
+  },
+  "uphNmi": {
+   "n": 119,
+   "sha": "6831b4fd8a5f0593"
+  },
+  "uphAgr": {
+   "n": 95,
+   "sha": "e1c7e259b47d41d9"
+  }
+ },
+ "Dinning PIMS/D615-PIM.xlsx": {
+  "series": "D615",
+  "category": "Dining Room",
+  "excluded": 1,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 201,
+   "sha": "cf178e23c394c98f"
+  },
+  "diningAgr": {
+   "n": 114,
+   "sha": "a367ad780a853208"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 91,
+   "sha": "339eca12be3feac9"
+  },
+  "tableAgr": {
+   "n": 90,
+   "sha": "fffe43c5df0b43be"
+  },
+  "hoNmi": {
+   "n": 138,
+   "sha": "de4716ac2807dc52"
+  },
+  "hoAgr": {
+   "n": 114,
+   "sha": "209e5ea42d873eba"
+  },
+  "entNmi": {
+   "n": 150,
+   "sha": "9826def9119b1c77"
+  },
+  "uphNmi": {
+   "n": 105,
+   "sha": "f16d77a4eac616c4"
+  },
+  "uphAgr": {
+   "n": 90,
+   "sha": "c2f5bad531b7a08c"
+  }
+ },
+ "Dinning PIMS/D618-PIM.xlsx": {
+  "series": "D618",
+  "category": "Dining Room",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 64,
+   "sha": "dd43af914bd8e929"
+  },
+  "diningAgr": {
+   "n": 48,
+   "sha": "c6c843123403a540"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 37,
+   "sha": "3caa4c6c52705932"
+  },
+  "tableAgr": {
+   "n": 36,
+   "sha": "b21a28e5694741d4"
+  },
+  "hoNmi": {
+   "n": 58,
+   "sha": "123ea9e249022b9f"
+  },
+  "hoAgr": {
+   "n": 47,
+   "sha": "d9b1ee7608c5274e"
+  },
+  "entNmi": {
+   "n": 60,
+   "sha": "afb2f08f6404a457"
+  },
+  "uphNmi": {
+   "n": 42,
+   "sha": "aaddabfee290011d"
+  },
+  "uphAgr": {
+   "n": 36,
+   "sha": "ecdef2596634f8d1"
+  }
+ },
+ "Dinning PIMS/D752-PIM.xlsx": {
+  "series": "D752",
+  "category": "Dining Room",
+  "excluded": 1,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 40,
+   "sha": "6f91327f8ada2a26"
+  },
+  "diningAgr": {
+   "n": 31,
+   "sha": "ebe526c6525e9f9e"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 31,
+   "sha": "4c8ba00e8f7f52ab"
+  },
+  "tableAgr": {
+   "n": 30,
+   "sha": "0fecf2a49563a644"
+  },
+  "hoNmi": {
+   "n": 46,
+   "sha": "b957dd09f46eef85"
+  },
+  "hoAgr": {
+   "n": 38,
+   "sha": "712d0ec253fa39d7"
+  },
+  "entNmi": {
+   "n": 50,
+   "sha": "59f2e64fe52e7870"
+  },
+  "uphNmi": {
+   "n": 35,
+   "sha": "dba0e4d5682113fe"
+  },
+  "uphAgr": {
+   "n": 30,
+   "sha": "4a96452e1d81bf5d"
+  }
+ },
+ "Dinning PIMS/D824-PIM.xlsx": {
+  "series": "D824",
+  "category": "Dining Room",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 30,
+   "sha": "fb118e684e091603"
+  },
+  "agr": {
+   "n": 24,
+   "sha": "796f2b81e9095bd4"
+  },
+  "diningNmi": {
+   "n": 270,
+   "sha": "7332193605d49d7d"
+  },
+  "diningAgr": {
+   "n": 131,
+   "sha": "d00455f8fb62bd45"
+  },
+  "ebNmi": {
+   "n": 30,
+   "sha": "fb118e684e091603"
+  },
+  "ebAgr": {
+   "n": 24,
+   "sha": "796f2b81e9095bd4"
+  },
+  "tableNmi": {
+   "n": 103,
+   "sha": "8a15cbd935ed847e"
+  },
+  "tableAgr": {
+   "n": 102,
+   "sha": "3989dd2fa8ab62e2"
+  },
+  "hoNmi": {
+   "n": 158,
+   "sha": "43ed6a1e0375c660"
+  },
+  "hoAgr": {
+   "n": 130,
+   "sha": "306b7d8ee41a84ad"
+  },
+  "entNmi": {
+   "n": 235,
+   "sha": "5184893c73b9848c"
+  },
+  "uphNmi": {
+   "n": 155,
+   "sha": "515e59e2f5908fcb"
+  },
+  "uphAgr": {
+   "n": 117,
+   "sha": "d6519bb32e07601c"
+  }
+ },
+ "Dinning PIMS/D954-PIM.xlsx": {
+  "series": "D954",
+  "category": "Dining Room",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"dining\",\"reason\":\"sys_fieldset = \\\"DiningRoom\\\"\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 62,
+   "sha": "309d672eefe3e80a"
+  },
+  "diningAgr": {
+   "n": 41,
+   "sha": "3390742f139472cf"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 31,
+   "sha": "e40430bbbde04203"
+  },
+  "tableAgr": {
+   "n": 30,
+   "sha": "8cd7e6d6b3ecf748"
+  },
+  "hoNmi": {
+   "n": 46,
+   "sha": "bad3dc3a6e44c21f"
+  },
+  "hoAgr": {
+   "n": 38,
+   "sha": "73e6105435e68366"
+  },
+  "entNmi": {
+   "n": 50,
+   "sha": "c295a21c2c7cd38f"
+  },
+  "uphNmi": {
+   "n": 35,
+   "sha": "51c481d753804f0b"
+  },
+  "uphAgr": {
+   "n": 30,
+   "sha": "dbc90ce2c591eb11"
+  }
+ },
+ "Dinning PKGs/D954_PIM.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 5,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Dinning PKGs/Dining_Packages_List.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 131,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Entertainment/W1121.xlsx": {
+  "series": "W1121",
+  "category": "Entertainment/TV Stand",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 8,
+   "sha": "aa07373af24c5fbf"
+  },
+  "diningAgr": {
+   "n": 9,
+   "sha": "d2c4cde2cefdfc3e"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 21,
+   "sha": "d3901b5de9471986"
+  },
+  "tableAgr": {
+   "n": 18,
+   "sha": "938cbcee8f1a6eeb"
+  },
+  "hoNmi": {
+   "n": 30,
+   "sha": "f287766bb27c442d"
+  },
+  "hoAgr": {
+   "n": 24,
+   "sha": "44d7f47821ca0d60"
+  },
+  "entNmi": {
+   "n": 30,
+   "sha": "80cae212f3a72373"
+  },
+  "uphNmi": {
+   "n": 21,
+   "sha": "0e7a36856612dd63"
+  },
+  "uphAgr": {
+   "n": 18,
+   "sha": "4a5d794a7f736948"
+  }
+ },
+ "Entertainment/W221.xlsx": {
+  "series": "W221",
+  "category": "Entertainment/TV Stand",
+  "excluded": 7,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Entertainment/W2616.xlsx": {
+  "series": "W2616",
+  "category": "Entertainment/TV Stand",
+  "excluded": 1,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 20,
+   "sha": "d1e4a31f0c26fc25"
+  },
+  "agr": {
+   "n": 16,
+   "sha": "d72caa82ed6f4a9d"
+  },
+  "diningNmi": {
+   "n": 16,
+   "sha": "832d32c865be4f7d"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 20,
+   "sha": "d1e4a31f0c26fc25"
+  },
+  "ebAgr": {
+   "n": 16,
+   "sha": "d72caa82ed6f4a9d"
+  },
+  "tableNmi": {
+   "n": 6,
+   "sha": "1c0a772d0c5b8b81"
+  },
+  "tableAgr": {
+   "n": 6,
+   "sha": "a5a30f7716120162"
+  },
+  "hoNmi": {
+   "n": 10,
+   "sha": "0b1c82e4ecd77ee6"
+  },
+  "hoAgr": {
+   "n": 8,
+   "sha": "1241139187f0f448"
+  },
+  "entNmi": {
+   "n": 20,
+   "sha": "14751e9f045afb2f"
+  },
+  "uphNmi": {
+   "n": 11,
+   "sha": "9d43af806454b4df"
+  },
+  "uphAgr": {
+   "n": 16,
+   "sha": "b68d738e5e67cc17"
+  }
+ },
+ "Entertainment/W2721.xlsx": {
+  "series": "W2721",
+  "category": "Entertainment/TV Stand",
+  "excluded": 9,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 20,
+   "sha": "ac958e191e208737"
+  },
+  "agr": {
+   "n": 16,
+   "sha": "e3d8f51767018a98"
+  },
+  "diningNmi": {
+   "n": 16,
+   "sha": "2f1e78d153c58090"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 20,
+   "sha": "ac958e191e208737"
+  },
+  "ebAgr": {
+   "n": 16,
+   "sha": "e3d8f51767018a98"
+  },
+  "tableNmi": {
+   "n": 13,
+   "sha": "855c3df298605fd9"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "eb8328dabda3536c"
+  },
+  "hoNmi": {
+   "n": 20,
+   "sha": "b6e80a5b5bfec234"
+  },
+  "hoAgr": {
+   "n": 16,
+   "sha": "245d2ee9c68496d1"
+  },
+  "entNmi": {
+   "n": 39,
+   "sha": "31fd69c4c0b20a2b"
+  },
+  "uphNmi": {
+   "n": 24,
+   "sha": "26a29958c6c8e2a3"
+  },
+  "uphAgr": {
+   "n": 22,
+   "sha": "dbae7b31f16678bf"
+  }
+ },
+ "Entertainment/W2844.xlsx": {
+  "series": "W2844",
+  "category": "Entertainment/TV Stand",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 40,
+   "sha": "e99b71095ea6084c"
+  },
+  "agr": {
+   "n": 32,
+   "sha": "39cfc453eabebd4e"
+  },
+  "diningNmi": {
+   "n": 32,
+   "sha": "f9b837bc0f4254db"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 40,
+   "sha": "e99b71095ea6084c"
+  },
+  "ebAgr": {
+   "n": 32,
+   "sha": "39cfc453eabebd4e"
+  },
+  "tableNmi": {
+   "n": 13,
+   "sha": "b9753daa6cc95ef9"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "0345cf49b86e982c"
+  },
+  "hoNmi": {
+   "n": 20,
+   "sha": "439ceb7ee54af140"
+  },
+  "hoAgr": {
+   "n": 16,
+   "sha": "54f0ead76b222c1f"
+  },
+  "entNmi": {
+   "n": 40,
+   "sha": "6a45abf17ff13042"
+  },
+  "uphNmi": {
+   "n": 22,
+   "sha": "afad13c0c0dde0e3"
+  },
+  "uphAgr": {
+   "n": 32,
+   "sha": "d3617525b60cc54d"
+  }
+ },
+ "Entertainment/W4615.xlsx": {
+  "series": "W4615",
+  "category": "Entertainment/TV Stand",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 40,
+   "sha": "5874a38ee1701942"
+  },
+  "agr": {
+   "n": 32,
+   "sha": "070aa3d8fa57b79d"
+  },
+  "diningNmi": {
+   "n": 32,
+   "sha": "6ab4b48e45f83987"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 40,
+   "sha": "5874a38ee1701942"
+  },
+  "ebAgr": {
+   "n": 32,
+   "sha": "070aa3d8fa57b79d"
+  },
+  "tableNmi": {
+   "n": 13,
+   "sha": "8e0cd02eae9fbbcc"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "cf2d3406f182bd8d"
+  },
+  "hoNmi": {
+   "n": 20,
+   "sha": "da408163333f5044"
+  },
+  "hoAgr": {
+   "n": 16,
+   "sha": "bb8d3f47d0173a40"
+  },
+  "entNmi": {
+   "n": 40,
+   "sha": "4e865047ae0962c2"
+  },
+  "uphNmi": {
+   "n": 22,
+   "sha": "0d43518c697120c7"
+  },
+  "uphAgr": {
+   "n": 32,
+   "sha": "7dcfa9e1350263d7"
+  }
+ },
+ "Entertainment/W742.xlsx": {
+  "series": "W742",
+  "category": "Entertainment/TV Stand",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 6,
+   "sha": "6fc615bf10d9debb"
+  },
+  "tableAgr": {
+   "n": 6,
+   "sha": "fa58f557498a2855"
+  },
+  "hoNmi": {
+   "n": 10,
+   "sha": "f65f4ebe8cb7dbd7"
+  },
+  "hoAgr": {
+   "n": 8,
+   "sha": "8b290f27ae847db1"
+  },
+  "entNmi": {
+   "n": 10,
+   "sha": "d848cd406ed603c0"
+  },
+  "uphNmi": {
+   "n": 7,
+   "sha": "f038645bcf30774a"
+  },
+  "uphAgr": {
+   "n": 6,
+   "sha": "e58bd413eb8f6a73"
+  }
+ },
+ "Home Office/H556.xlsx": {
+  "series": "H556",
+  "category": "Home Office",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 9,
+   "sha": "d5049ac77550ad14"
+  },
+  "diningAgr": {
+   "n": 8,
+   "sha": "3c46e5ea16c21eb9"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 19,
+   "sha": "806dd98cd056d264"
+  },
+  "tableAgr": {
+   "n": 18,
+   "sha": "efe85f1ed691eb5a"
+  },
+  "hoNmi": {
+   "n": 31,
+   "sha": "b7c47e2b2a7bbc3b"
+  },
+  "hoAgr": {
+   "n": 22,
+   "sha": "5be27f84bcea8296"
+  },
+  "entNmi": {
+   "n": 30,
+   "sha": "0d5ca79142dde137"
+  },
+  "uphNmi": {
+   "n": 21,
+   "sha": "f609bbf4cdc46dfc"
+  },
+  "uphAgr": {
+   "n": 18,
+   "sha": "d17ed0d81fde6f6e"
+  }
+ },
+ "Home Office/H611.xlsx": {
+  "series": "H611",
+  "category": "Home Office",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 6,
+   "sha": "faf1585e6f4cc3cd"
+  },
+  "tableAgr": {
+   "n": 6,
+   "sha": "6a5079e493196863"
+  },
+  "hoNmi": {
+   "n": 10,
+   "sha": "51a301e4f0883d33"
+  },
+  "hoAgr": {
+   "n": 8,
+   "sha": "8a3368e8894a1514"
+  },
+  "entNmi": {
+   "n": 10,
+   "sha": "acd8117847e8706d"
+  },
+  "uphNmi": {
+   "n": 7,
+   "sha": "e5f4feb2fbb76089"
+  },
+  "uphAgr": {
+   "n": 6,
+   "sha": "165a2c370d6e1fba"
+  }
+ },
+ "Home Office/H615.xlsx": {
+  "series": "H615",
+  "category": "Home Office",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 9,
+   "sha": "9c5b47b99fdd9be2"
+  },
+  "diningAgr": {
+   "n": 8,
+   "sha": "cb2cb2bccd4b3d1a"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "72a8f84eff17c296"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "945ada70698e34bb"
+  },
+  "hoNmi": {
+   "n": 41,
+   "sha": "c7dee8bfa232ea1b"
+  },
+  "hoAgr": {
+   "n": 30,
+   "sha": "cf101da3ed1ae64c"
+  },
+  "entNmi": {
+   "n": 40,
+   "sha": "b771af654cf76eae"
+  },
+  "uphNmi": {
+   "n": 28,
+   "sha": "78ad8807c434870e"
+  },
+  "uphAgr": {
+   "n": 24,
+   "sha": "0458fff5a32751ea"
+  }
+ },
+ "Home Office/H664.xlsx": {
+  "series": "H664",
+  "category": "Home Office",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 10,
+   "sha": "45aea3e4866eaf4f"
+  },
+  "agr": {
+   "n": 8,
+   "sha": "c19ea4b490040fdf"
+  },
+  "diningNmi": {
+   "n": 17,
+   "sha": "236e0916d1808515"
+  },
+  "diningAgr": {
+   "n": 8,
+   "sha": "bc66c24c365b0ea0"
+  },
+  "ebNmi": {
+   "n": 10,
+   "sha": "45aea3e4866eaf4f"
+  },
+  "ebAgr": {
+   "n": 8,
+   "sha": "c19ea4b490040fdf"
+  },
+  "tableNmi": {
+   "n": 19,
+   "sha": "3258bb572b60e67f"
+  },
+  "tableAgr": {
+   "n": 18,
+   "sha": "67a3da6ffee9706f"
+  },
+  "hoNmi": {
+   "n": 31,
+   "sha": "610861542a7f2e0d"
+  },
+  "hoAgr": {
+   "n": 22,
+   "sha": "253f9619c3755128"
+  },
+  "entNmi": {
+   "n": 45,
+   "sha": "8875b6d93d8b1800"
+  },
+  "uphNmi": {
+   "n": 29,
+   "sha": "89618df23feed561"
+  },
+  "uphAgr": {
+   "n": 23,
+   "sha": "21f4bea1e1c7de2b"
+  }
+ },
+ "Home Office/H742.xlsx": {
+  "series": "H742",
+  "category": "Home Office",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 10,
+   "sha": "5038dba2d706d049"
+  },
+  "agr": {
+   "n": 8,
+   "sha": "66a3778c4da24991"
+  },
+  "diningNmi": {
+   "n": 17,
+   "sha": "d552a9ee477e783c"
+  },
+  "diningAgr": {
+   "n": 8,
+   "sha": "3c0acbb2e3f0127c"
+  },
+  "ebNmi": {
+   "n": 10,
+   "sha": "5038dba2d706d049"
+  },
+  "ebAgr": {
+   "n": 8,
+   "sha": "66a3778c4da24991"
+  },
+  "tableNmi": {
+   "n": 19,
+   "sha": "f1d39b24b489029f"
+  },
+  "tableAgr": {
+   "n": 18,
+   "sha": "8e0050e98b248418"
+  },
+  "hoNmi": {
+   "n": 31,
+   "sha": "cd99e24c13dc919d"
+  },
+  "hoAgr": {
+   "n": 22,
+   "sha": "ab641425a88f61e5"
+  },
+  "entNmi": {
+   "n": 45,
+   "sha": "87d8c45694cb0cf1"
+  },
+  "uphNmi": {
+   "n": 29,
+   "sha": "16ca6306c4a851c7"
+  },
+  "uphAgr": {
+   "n": 23,
+   "sha": "430100559754f409"
+  }
+ },
+ "Home Office/H821.xlsx": {
+  "series": "H821",
+  "category": "Home Office",
+  "excluded": 3,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Tables PIMS/T135.xlsx": {
+  "series": "T135",
+  "category": "Occasional Table",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 9,
+   "sha": "a8b91169a5d46d5c"
+  },
+  "diningAgr": {
+   "n": 7,
+   "sha": "7b4a430e067b04b3"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 7,
+   "sha": "492208b25358c7fe"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "71b4c1c9998a8fe3"
+  },
+  "hoNmi": {
+   "n": 10,
+   "sha": "4bbb09cb31702747"
+  },
+  "hoAgr": {
+   "n": 8,
+   "sha": "270f20908b03343b"
+  },
+  "entNmi": {
+   "n": 10,
+   "sha": "8dd10c8af87c5144"
+  },
+  "uphNmi": {
+   "n": 7,
+   "sha": "f886621b6967c0e5"
+  },
+  "uphAgr": {
+   "n": 6,
+   "sha": "b256f071eb7ff0dc"
+  }
+ },
+ "Tables PIMS/T219.xlsx": {
+  "series": "T219",
+  "category": "Occasional Table",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 9,
+   "sha": "58c5296d923babf9"
+  },
+  "diningAgr": {
+   "n": 7,
+   "sha": "8c09e8b59b0e84f6"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 7,
+   "sha": "9a479914cbffb3af"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "83ffe1f06d124df5"
+  },
+  "hoNmi": {
+   "n": 10,
+   "sha": "7d4b9b931b644d7c"
+  },
+  "hoAgr": {
+   "n": 8,
+   "sha": "a4e0190417c1ead5"
+  },
+  "entNmi": {
+   "n": 10,
+   "sha": "41eff60b9769bbc7"
+  },
+  "uphNmi": {
+   "n": 7,
+   "sha": "dcf6691d1f0f457e"
+  },
+  "uphAgr": {
+   "n": 6,
+   "sha": "2ce2b6c1cb923bec"
+  }
+ },
+ "Tables PIMS/T399.xlsx": {
+  "series": "T399",
+  "category": "Occasional Table",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 18,
+   "sha": "7328e2dd76195ceb"
+  },
+  "diningAgr": {
+   "n": 14,
+   "sha": "7d23fc087db5de9f"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 13,
+   "sha": "8b37eeae4bf19e56"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "1a95bf5fcbeef2a8"
+  },
+  "hoNmi": {
+   "n": 20,
+   "sha": "0a6076529c14654d"
+  },
+  "hoAgr": {
+   "n": 16,
+   "sha": "4d48589664b4c995"
+  },
+  "entNmi": {
+   "n": 20,
+   "sha": "90a3e0038a1554c1"
+  },
+  "uphNmi": {
+   "n": 14,
+   "sha": "f6314024c15404ff"
+  },
+  "uphAgr": {
+   "n": 12,
+   "sha": "d67f7577df68e36e"
+  }
+ },
+ "Tables PIMS/T609.xlsx": {
+  "series": "T609",
+  "category": "Occasional Table",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 27,
+   "sha": "5387447939329b0f"
+  },
+  "diningAgr": {
+   "n": 21,
+   "sha": "49ca02673a06f543"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 19,
+   "sha": "74b4a95f4ef74eb4"
+  },
+  "tableAgr": {
+   "n": 18,
+   "sha": "140d34659e28b15f"
+  },
+  "hoNmi": {
+   "n": 30,
+   "sha": "cecc7d12f8a09008"
+  },
+  "hoAgr": {
+   "n": 24,
+   "sha": "e2874ceffee70935"
+  },
+  "entNmi": {
+   "n": 30,
+   "sha": "bc7ee4b87c7309a0"
+  },
+  "uphNmi": {
+   "n": 21,
+   "sha": "cbacbf29b972e046"
+  },
+  "uphAgr": {
+   "n": 18,
+   "sha": "b540ec1c1955d432"
+  }
+ },
+ "Tables PIMS/T671.xlsx": {
+  "series": "T671",
+  "category": "Occasional Table",
+  "excluded": 2,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Tables PIMS/T954.xlsx": {
+  "series": "T954",
+  "category": "Occasional Table",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 18,
+   "sha": "5f08ed7d57607cc7"
+  },
+  "diningAgr": {
+   "n": 14,
+   "sha": "e930c277d4da7393"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 19,
+   "sha": "f8223d976d2f6692"
+  },
+  "tableAgr": {
+   "n": 18,
+   "sha": "20cb02686bf54a32"
+  },
+  "hoNmi": {
+   "n": 30,
+   "sha": "8871babc25d17f27"
+  },
+  "hoAgr": {
+   "n": 24,
+   "sha": "c71f1355503e259a"
+  },
+  "entNmi": {
+   "n": 30,
+   "sha": "882fc29304442cdb"
+  },
+  "uphNmi": {
+   "n": 21,
+   "sha": "11d962967d0637b6"
+  },
+  "uphAgr": {
+   "n": 18,
+   "sha": "8d8b9672d53ff12d"
+  }
+ },
+ "Tables PIMS/T992.xlsx": {
+  "series": "T992",
+  "category": "Occasional Table",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 18,
+   "sha": "ac8c55cec12b18ec"
+  },
+  "diningAgr": {
+   "n": 14,
+   "sha": "120cdfd69d0d2f49"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 13,
+   "sha": "7ec386cf2ef02c15"
+  },
+  "tableAgr": {
+   "n": 12,
+   "sha": "291ef0e731ebbdb1"
+  },
+  "hoNmi": {
+   "n": 20,
+   "sha": "d054faebf66f4225"
+  },
+  "hoAgr": {
+   "n": 16,
+   "sha": "2e971e2e42fc920c"
+  },
+  "entNmi": {
+   "n": 20,
+   "sha": "5a218886a2e66fa8"
+  },
+  "uphNmi": {
+   "n": 14,
+   "sha": "de6ac2b68da37f7b"
+  },
+  "uphAgr": {
+   "n": 12,
+   "sha": "fee36b5b95558d02"
+  }
+ },
+ "Upholstery pims/27705-PIM.xlsx": {
+  "series": "27705",
+  "category": "Upholstery",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 40,
+   "sha": "c98f89f21ed6f424"
+  },
+  "agr": {
+   "n": 32,
+   "sha": "935ca7f4144182b7"
+  },
+  "diningNmi": {
+   "n": 32,
+   "sha": "0a48947aaa6b7827"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 40,
+   "sha": "c98f89f21ed6f424"
+  },
+  "ebAgr": {
+   "n": 32,
+   "sha": "935ca7f4144182b7"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "0e718d6110494261"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "17a5f76d66d36e4b"
+  },
+  "hoNmi": {
+   "n": 40,
+   "sha": "79325efe21173dc9"
+  },
+  "hoAgr": {
+   "n": 32,
+   "sha": "74655ef9d27358a0"
+  },
+  "entNmi": {
+   "n": 110,
+   "sha": "290a38c1b3a1aa59"
+  },
+  "uphNmi": {
+   "n": 63,
+   "sha": "78b265f93da4c8f0"
+  },
+  "uphAgr": {
+   "n": 42,
+   "sha": "3e0698336395a7e9"
+  }
+ },
+ "Upholstery pims/27705-PKG.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 1,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Upholstery pims/29204-PIM.xlsx": {
+  "series": "29204",
+  "category": "Upholstery",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 25,
+   "sha": "d678ae3298a1d604"
+  },
+  "tableAgr": {
+   "n": 24,
+   "sha": "664af3291bd78d43"
+  },
+  "hoNmi": {
+   "n": 40,
+   "sha": "cb92f10373d83747"
+  },
+  "hoAgr": {
+   "n": 32,
+   "sha": "bd3bb8ce4ba76bcf"
+  },
+  "entNmi": {
+   "n": 40,
+   "sha": "12c23f19288ec732"
+  },
+  "uphNmi": {
+   "n": 28,
+   "sha": "51af4031f05b4a54"
+  },
+  "uphAgr": {
+   "n": 24,
+   "sha": "a198ac7d43ea5a3c"
+  }
+ },
+ "Upholstery pims/29204-PKG.xlsx": {
+  "series": "",
+  "category": "Unknown",
+  "excluded": 0,
+  "ignored": 1,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "Upholstery pims/U12500-PIM.xlsx": {
+  "series": "U12500",
+  "category": "Upholstery",
+  "excluded": 0,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 90,
+   "sha": "6de54dd5142f4c12"
+  },
+  "agr": {
+   "n": 72,
+   "sha": "b491ae98287860a5"
+  },
+  "diningNmi": {
+   "n": 72,
+   "sha": "e46444291bebd0a2"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 90,
+   "sha": "6de54dd5142f4c12"
+  },
+  "ebAgr": {
+   "n": 72,
+   "sha": "b491ae98287860a5"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 95,
+   "sha": "b37f36c1def4c3bd"
+  },
+  "uphNmi": {
+   "n": 48,
+   "sha": "225f889fe639cb58"
+  },
+  "uphAgr": {
+   "n": 45,
+   "sha": "fcd86fb1efe46c3c"
+  }
+ },
+ "Upholstery pims/U43833-PIM.xlsx": {
+  "series": "U43833",
+  "category": "Upholstery",
+  "excluded": 6,
+  "ignored": 0,
+  "detect": "{\"category\":\"bedroom\",\"reason\":\"defaulted\"}",
+  "nmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "agr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "diningAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "ebAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "tableAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "hoAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "entNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphNmi": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  },
+  "uphAgr": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "SW: Bedroom PIMS/B1010-PIM 1 (1).xlsx + Bedroom PKG PIMS/B1010-PKG-PIM.xlsx": {
+  "sw": {
+   "n": 72,
+   "sha": "940ba62779377557"
+  }
+ },
+ "SW: Dinning PIMS/D954-PIM.xlsx + Dinning PKGs/Dining_Packages_List.xlsx": {
+  "sw": {
+   "n": 5,
+   "sha": "e8e211782c9a409f"
+  }
+ },
+ "SW: Tables PIMS/T671.xlsx + Tables PIMS/T671.xlsx": {
+  "sw": {
+   "n": 0,
+   "sha": "e3b0c44298fc1c14"
+  }
+ },
+ "SW: Upholstery pims/27705-PIM.xlsx + Upholstery pims/27705-PKG.xlsx": {
+  "sw": {
+   "n": 1,
+   "sha": "4c513e1a5210e7db"
+  }
+ },
+ "SW: Upholstery pims/29204-PIM.xlsx + Upholstery pims/29204-PKG.xlsx": {
+  "sw": {
+   "n": 1,
+   "sha": "40735e9465a9cba3"
+  }
+ }
+}
