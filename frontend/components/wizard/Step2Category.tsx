@@ -2,10 +2,11 @@
 import { CheckCircle2, ListChecks, Package } from "lucide-react";
 import { RequestCategory } from "../../lib/types";
 
-// Only two project modes — SHORTLIST and SWEEP PKG.
-const CATEGORIES: { value: RequestCategory; icon: typeof ListChecks }[] = [
-  { value: "SHORTLIST", icon: ListChecks },
-  { value: "SWEEP PKG", icon: Package },
+// Only two project modes — SHORTLIST (shown as "PDP Shotlist") and SWEEP PKG.
+// value stays "SHORTLIST" for engine/API routing; label is what the user sees.
+const CATEGORIES: { value: RequestCategory; label: string; icon: typeof ListChecks }[] = [
+  { value: "SHORTLIST", label: "PDP Shotlist", icon: ListChecks },
+  { value: "SWEEP PKG", label: "SWEEP PKG", icon: Package },
 ];
 
 interface Step2Props {
@@ -27,7 +28,7 @@ export default function Step2Category({
         <p className="step-eyebrow">Step 2 of 5</p>
         <p className="wizard-title">Select the project</p>
         <div className="category-grid category-grid-two">
-          {CATEGORIES.map(({ value, icon: Icon }) => {
+          {CATEGORIES.map(({ value, label, icon: Icon }) => {
             const selected = category === value;
             return (
               <button
@@ -38,7 +39,7 @@ export default function Step2Category({
               >
                 {selected && <CheckCircle2 size={16} className="cat-check" />}
                 <Icon size={22} className="cat-icon" />
-                {value}
+                {label}
               </button>
             );
           })}

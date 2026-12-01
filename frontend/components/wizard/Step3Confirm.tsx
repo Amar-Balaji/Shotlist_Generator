@@ -26,6 +26,8 @@ export default function Step3Confirm({
   const project = toEngineProject(category);
   const needsPackageFile = category === "SWEEP PKG";
   const canSubmit = !!project && (!needsPackageFile || !!packageFile);
+  // Display label only — internal value stays SHORTLIST for engine routing.
+  const projectLabel = category === "SHORTLIST" ? "PDP Shotlist" : category;
   return (
     <>
       <div className="wizard-card">
@@ -42,12 +44,12 @@ export default function Step3Confirm({
           </div>
           <div className="receipt-row">
             <span className="receipt-label">Project</span>
-            <span className="receipt-value accent">{category}</span>
+            <span className="receipt-value accent">{projectLabel}</span>
           </div>
         </div>
         {!project && (
           <p className="dropzone-error">
-            {category} isn&apos;t implemented yet — pick SHORTLIST or SWEEP PKG.
+            {projectLabel} isn&apos;t implemented yet — pick PDP Shotlist or SWEEP PKG.
           </p>
         )}
         {needsPackageFile && project && (

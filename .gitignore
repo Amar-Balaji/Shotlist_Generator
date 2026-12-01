@@ -57,3 +57,6 @@ desktop.ini
 _shortlist_board_update/
 _shortlist_update/
 *.local.json
+
+# Graphify local knowledge-graph output
+graphify-out/

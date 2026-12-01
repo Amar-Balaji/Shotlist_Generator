@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AshleyHeader from "../components/wizard/AshleyHeader";
 import StepRail from "../components/wizard/StepRail";
 import SplashScreen from "../components/wizard/SplashScreen";
@@ -14,6 +14,7 @@ import WizardLoading from "../components/wizard/WizardLoading";
 import { ExcludedItem, RequestCategory, SeriesType, ShortlistRow, toEngineProject } from "../lib/types";
 import type { ParentMeta } from "../lib/boardColumns";
 import { detectPim, parsePimFile } from "../lib/pimApi";
+import { clearWizardState, loadWizardState, saveWizardState } from "../lib/wizardPersistence";
 type Step = 1 | 2 | 3 | 4 | 5;
 export default function Page() {
   const [showSplash, setShowSplash] = useState(true);
@@ -34,6 +35,47 @@ export default function Page() {
   const [isParsing, setIsParsing] = useState(false);
   const [parseError, setParseError] = useState<string>("");
   const [celebrating, setCelebrating] = useState(false);
+  const hydratedRef = useRef(false);
+
+  // Restore any in-progress session from IndexedDB on first load.
+  useEffect(() => {
+    loadWizardState().then((saved) => {
+      if (saved) {
+        setStep(saved.step);
+        setPimFile(saved.pimFile);
+        setSeriesNo(saved.seriesNo);
+        setSeriesType(saved.seriesType);
+        setCategory(saved.category);
+        setPackageFile(saved.packageFile);
+        setRows(saved.rows);
+        setParentMeta(saved.parentMeta);
+        setExcluded(saved.excluded);
+        setIgnored(saved.ignored);
+        setExcludedItems(saved.excludedItems);
+        setShowSplash(false);
+      }
+      hydratedRef.current = true;
+    });
+  }, []);
+
+  // Persist on every change, once the initial restore attempt has finished
+  // (so we don't immediately overwrite a saved session with blank defaults).
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    saveWizardState({
+      step,
+      pimFile,
+      seriesNo,
+      seriesType,
+      category,
+      packageFile,
+      rows,
+      parentMeta,
+      excluded,
+      ignored,
+      excludedItems,
+    });
+  }, [step, pimFile, seriesNo, seriesType, category, packageFile, rows, parentMeta, excluded, ignored, excludedItems]);
   const handleFileSelect = async (file: File) => {
     setPimFile(file);
     setSeriesNo("");
@@ -100,6 +142,7 @@ export default function Page() {
     setParseError("");
     setCelebrating(false);
     setStep(1);
+    clearWizardState();
   };
   const handleReachDownload = () => {
     setStep(5);
