@@ -248,6 +248,51 @@ function ColResizeHandle({
   return <span className="bd-col-resizer" onPointerDown={onPointerDown} role="separator" aria-orientation="vertical" />;
 }
 
+function ShotNameEditor({
+  value,
+  suggestion,
+  onChange,
+}: {
+  value: string;
+  suggestion: string;
+  onChange: (value: string) => void;
+}) {
+  const suffix = suggestion && suggestion.toUpperCase().startsWith(value.toUpperCase())
+    ? suggestion.slice(value.length)
+    : "";
+  return (
+    <div className="bd-shot-editor">
+      <input
+        className="bd-input bd-shot-name"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Tab" && suggestion) {
+            e.preventDefault();
+            onChange(suggestion);
+          } else if (e.key === "Enter" && suggestion) {
+            e.preventDefault();
+            onChange(suggestion);
+          }
+        }}
+        aria-label="Shot name"
+        aria-describedby={suggestion ? "shot-suggestion-hint" : undefined}
+        autoComplete="off"
+      />
+      {suffix && (
+        <div className="bd-shot-suggestion" aria-hidden="true">
+          <span className="bd-shot-suggestion-prefix">{value}</span><span>{suffix}</span>
+        </div>
+      )}
+      {suggestion && (
+        <div className="bd-shot-suggestion-tip" id="shot-suggestion-hint">
+          <strong>Tab</strong> to apply <span>{suggestion}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ---- add-shot row -----------------------------------------------------------
 
 function AddShotRow({
@@ -267,7 +312,7 @@ function AddShotRow({
     setName("");
   };
   return (
-    <div className="bd-add">
+    <div className="bd-add bd-tree-child">
       <Plus size={14} />
       <input
         className="bd-input bd-add-input"
@@ -515,6 +560,22 @@ export default function ShortlistBoard({
       .filter(({ g, keep }) => keep.length > 0 || (!q && filter === "All" && g.indices.length === 0));
   }, [groups, liveRows, filter, q, showExcluded]);
 
+  const shotSuggestions = useMemo(
+    () => Array.from(new Set(liveRows.map((r) => r.fileName).filter(Boolean))),
+    [liveRows]
+  );
+
+  const bestSuggestion = useCallback(
+    (typed: string, current: string, parent: string) => {
+      const q = typed.trim().toUpperCase();
+      if (q.length < 2) return "";
+      const parentNames = groupRows(liveRows).find((g) => g.parent === parent)?.rows.map((r) => r.fileName) ?? [];
+      const pool = [...parentNames, ...shotSuggestions];
+      return pool.find((n) => n !== current && n.toUpperCase().startsWith(q) && n.toUpperCase() !== q) ?? "";
+    },
+    [liveRows, shotSuggestions]
+  );
+
   const excludedView = useMemo(() => {
     if (!showExcluded) return [];
     return excludedItems.filter((it) => {
@@ -707,7 +768,7 @@ export default function ShortlistBoard({
   // fills every last pixel of the board's content box, including whatever
   // the browser reserves for its own scrollbar gutter, across browsers.
   const tableWidthStyle = useMemo(
-    () => ({ width: "100%", minWidth: sharedTableWidth }),
+    () => ({ width: `${sharedTableWidth}px`, minWidth: `${sharedTableWidth}px` }),
     [sharedTableWidth]
   );
 
@@ -997,9 +1058,6 @@ export default function ShortlistBoard({
 
                       {open && (
                         <div className="bd-subwrap" ref={getSubRef(g.parent)}>
-                          {/* Opaque sticky spacer covering the indent under the parent's EDIT_COL —
-                              blocks scrolled columns from showing through to the left of Edit/Shotlist. */}
-                          <div className="bd-sub-pad" />
                           {/* One shared grid template on header + every child — no per-cell widths */}
                           <div className="bd-sub" style={tableWidthStyle}>
                             <div
@@ -1033,7 +1091,7 @@ export default function ShortlistBoard({
                               return (
                                 <div
                                   key={s.kind === "shot" ? `s${s.idx}` : s.kind}
-                                  className={`bd-row bd-subrow ${s.kind !== "shot" ? "fixed" : ""} ${editingSub ? "bd-row-editing" : ""}`}
+                                  className={`bd-row bd-subrow bd-tree-child ${s.kind !== "shot" ? "fixed" : ""} ${editingSub ? "bd-row-editing" : ""}`}
                                   style={{ gridTemplateColumns: subGrid, ...tableWidthStyle }}
                                 >
                                   <div className="bd-cell bd-sub-edit-cell">
@@ -1089,13 +1147,10 @@ export default function ShortlistBoard({
                                         <div key={i} className="bd-cell bd-sticky-sub">
                                           {s.kind === "shot" ? (
                                             editingSub ? (
-                                              <input
-                                                className="bd-input bd-shot-name"
+                                              <ShotNameEditor
                                                 value={v}
-                                                onChange={(e) =>
-                                                  setSubField(g, "shot", "Name", e.target.value, s.idx)
-                                                }
-                                                aria-label="Shot name"
+                                                suggestion={bestSuggestion(v, row?.fileName ?? "", g.parent)}
+                                                onChange={(nv) => setSubField(g, "shot", "Name", nv, s.idx)}
                                               />
                                             ) : (
                                               <span className="bd-shot-name bd-shot-name-ro" title={v}>

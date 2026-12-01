@@ -827,3 +827,462 @@
     max-width: 180px;
   }
 }
+
+/* ---- Data-workspace navigation + focused editing -------------------------- */
+.bd-panel{width:100%;max-width:none}
+.bd-wrap{width:100%;border-radius:12px}
+.bd-board{width:100%;height:clamp(430px,62dvh,790px);max-height:none;overflow:auto;scrollbar-gutter:stable both-edges;scrollbar-width:auto;scrollbar-color:var(--ashley-orange) var(--sand)}
+.bd-board::-webkit-scrollbar{width:14px;height:14px}.bd-board::-webkit-scrollbar-track{background:var(--sand);border-left:1px solid var(--line)}.bd-board::-webkit-scrollbar-thumb{background:var(--ashley-orange);border:3px solid var(--sand);border-radius:999px}.bd-board::-webkit-scrollbar-thumb:hover{background:var(--ashley-orange-deep)}
+.bd-group-title{padding:.6rem .8rem}.bd-cell{min-height:34px;padding-inline:.4rem}.bd-subwrap{padding-top:.45rem;padding-bottom:.55rem}
+.bd-scroll-dock{height:34px;display:grid;grid-template-columns:34px minmax(0,1fr) 34px 44px;align-items:center;gap:6px;padding:4px 7px;background:var(--paper);border-top:1px solid var(--line);position:sticky;bottom:0;z-index:30}
+.bd-bottom-rail{height:22px;overflow-x:scroll;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--ashley-orange) var(--sand)}.bd-bottom-rail::-webkit-scrollbar{height:12px}.bd-bottom-rail::-webkit-scrollbar-track{background:var(--sand);border-radius:999px}.bd-bottom-rail::-webkit-scrollbar-thumb{background:var(--ashley-orange);border:2px solid var(--sand);border-radius:999px}.bd-bottom-rail-inner{height:1px}
+.bd-scroll-arrow{height:26px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer}.bd-scroll-arrow:hover{border-color:var(--ashley-orange);color:var(--ashley-orange-deep);background:#fff6ea}.bd-scroll-position{font:600 .66rem var(--font-mono);color:var(--ink-soft);text-align:center}
+.bd-row-editing{box-shadow:inset 0 0 0 2px rgba(244,130,10,.45);background:#fff8ee!important}.bd-row-editing .bd-input,.bd-row-editing .bd-pill-select{background:#fff;border-color:rgba(244,130,10,.4)}
+.bd-shot-editor{position:relative;width:100%;min-width:0}.bd-shot-editor .bd-shot-name{position:relative;z-index:2;background:transparent}.bd-shot-suggestion{position:absolute;left:.4rem;right:.4rem;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none;font-family:var(--font-mono);font-weight:600;font-size:.8rem;white-space:nowrap;overflow:hidden;color:#a99e90}.bd-shot-suggestion-prefix{visibility:hidden}.bd-shot-suggestion-tip{position:absolute;z-index:50;top:calc(100% + 5px);left:0;max-width:360px;padding:.38rem .55rem;border:1px solid var(--line);border-radius:7px;background:var(--ink);color:#fff;font-size:.68rem;box-shadow:0 8px 22px rgba(32,28,24,.18);white-space:nowrap}.bd-shot-suggestion-tip strong{color:#ffb35f}.bd-shot-suggestion-tip span{font-family:var(--font-mono);margin-left:.25rem}
+@media(max-width:900px){.bd-board{height:60dvh}.bd-group-title{position:sticky;left:0;width:100%}}
+@media(max-width:600px){.bd-board{height:58dvh;font-size:.76rem}.bd-group-title{font-size:.92rem;padding:.55rem .7rem}.bd-cell{min-height:32px;padding-inline:.35rem}.bd-subwrap{padding-left:30px}.bd-scroll-dock{grid-template-columns:30px minmax(0,1fr) 30px 38px}}
+
+/* ---- Final scrollbar behavior ---------------------------------------------
+   Exactly ONE horizontal scrollbar, owned by the Shot-list board itself.
+   It starts/ends with the Shot-list box. No page-wide horizontal scrollbar
+   and no duplicate custom navigation rail. */
+.bd-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+.bd-board {
+  width: 100%;
+  max-width: 100%;
+  height: clamp(430px, 62dvh, 790px);
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: var(--ashley-orange) var(--sand);
+}
+.bd-scroll-dock,
+.bd-bottom-rail,
+.bd-scroll-arrow,
+.bd-scroll-position {
+  display: none !important;
+}
+.bd-board::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.bd-board::-webkit-scrollbar-track {
+  background: var(--sand);
+}
+.bd-board::-webkit-scrollbar-thumb {
+  background: var(--ashley-orange);
+  border: 2px solid var(--sand);
+  border-radius: 999px;
+}
+.bd-board::-webkit-scrollbar-thumb:hover {
+  background: var(--ashley-orange-deep);
+}
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ---- Parent -> child hierarchy flow ---------------------------------------
+   Tighter indentation plus Monday-style connector. */
+.bd-subwrap {
+  position: relative;
+  padding-left: 30px;
+  padding-top: 6px;
+  padding-bottom: 9px;
+}
+
+/* vertical branch from the expanded parent */
+.bd-subwrap::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: -1px;
+  bottom: 18px;
+  width: 2px;
+  background: var(--ashley-orange);
+  border-radius: 2px;
+}
+
+/* elbow into the child table */
+.bd-subwrap::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 18px;
+  width: 15px;
+  height: 2px;
+  background: var(--ashley-orange);
+  border-radius: 0 2px 2px 0;
+}
+
+.bd-sub {
+  border-left-width: 2px;
+}
+
+/* make the parent itself visually feed the connector */
+.bd-parent.open .bd-sticky0 {
+  position: sticky;
+}
+.bd-parent.open .bd-sticky0::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -7px;
+  width: 2px;
+  height: 8px;
+  background: var(--ashley-orange);
+}
+
+@media (max-width: 600px) {
+  .bd-subwrap {
+    padding-left: 22px;
+  }
+  .bd-subwrap::before {
+    left: 10px;
+  }
+  .bd-subwrap::after {
+    left: 10px;
+    width: 12px;
+  }
+  .bd-parent.open .bd-sticky0::after {
+    left: 10px;
+  }
+}
+
+/* ---- Parent / child right-edge alignment ----------------------------------
+   The expanded shotlist can be wider than the parent columns. Stretch every
+   parent/header row to the widest rendered child table so the orange/right
+   edge finishes on one clean vertical line instead of leaving a white void. */
+.bd-table-lock {
+  min-width: 100%;
+  width: max-content;
+}
+.bd-parent,
+.bd-head {
+  min-width: 100%;
+}
+.bd-subwrap {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.bd-sub {
+  min-width: calc(100% - 30px);
+}
+/* Fill any remaining width with the row background, so parent and child share
+   a visually continuous right boundary even where their column sets differ. */
+.bd-parent,
+.bd-head,
+.bd-subrow,
+.bd-subhead {
+  background-clip: padding-box;
+}
+
+@media (max-width: 600px) {
+  .bd-sub {
+    min-width: calc(100% - 22px);
+  }
+}
+
+/* ========================================================================== 
+   FINAL hierarchy + width correction
+   Previous rules still had the old 104px structural spacer/sticky offsets.
+   These are explicit final overrides after removing .bd-sub-pad in TSX.
+   ========================================================================== */
+
+/* No large left gutter: child begins only 26px in from parent edge. */
+.bd-subwrap {
+  display: block;
+  position: relative;
+  padding: 6px 0 9px 26px !important;
+  min-width: 100%;
+  width: 100%;
+  background: var(--paper);
+}
+.bd-sub-pad {
+  display: none !important;
+}
+
+/* Monday-style tree: one vertical line with a short elbow touching child. */
+.bd-subwrap::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 18px;
+  width: 2px;
+  background: var(--ashley-orange);
+  border-radius: 2px;
+  z-index: 6;
+}
+.bd-subwrap::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 28px;
+  width: 14px;
+  height: 2px;
+  background: var(--ashley-orange);
+  border-radius: 2px;
+  z-index: 6;
+}
+
+/* Child consumes the complete remaining board width. No white strip on right. */
+.bd-sub {
+  width: calc(100% - 26px) !important;
+  min-width: calc(100% - 26px) !important;
+  max-width: none;
+  margin: 0;
+}
+
+/* Sticky child columns are now measured from the BOARD edge: 26px indent +
+   the 76px child Edit column. This also fixes the old 104/180px ghost gap. */
+.bd-sub-edit-head,
+.bd-sub-edit-cell {
+  left: 26px !important;
+}
+.bd-sticky-sub,
+.bd-row.bd-subhead .bd-sticky-sub {
+  left: 102px !important;
+}
+
+/* Parent/header/child all use the shared JS minWidth; force each row to paint
+   through that entire width, including its flexible trailing track. */
+.bd-head,
+.bd-parent,
+.bd-subhead,
+.bd-subrow {
+  width: 100% !important;
+  min-width: inherit;
+}
+
+/* Parent branch connects downward to the same tree x-position. */
+.bd-parent.open .bd-sticky0::after {
+  left: 11px !important;
+  bottom: -8px;
+  height: 9px;
+}
+
+@media (max-width: 600px) {
+  .bd-subwrap {
+    padding-left: 20px !important;
+  }
+  .bd-subwrap::before { left: 9px; }
+  .bd-subwrap::after { left: 9px; width: 11px; }
+  .bd-sub { width: calc(100% - 20px) !important; min-width: calc(100% - 20px) !important; }
+  .bd-sub-edit-head,
+  .bd-sub-edit-cell { left: 20px !important; }
+  .bd-sticky-sub,
+  .bd-row.bd-subhead .bd-sticky-sub { left: 96px !important; }
+  .bd-parent.open .bd-sticky0::after { left: 8px !important; }
+}
+
+/* ========================================================================== 
+   Tree branches for EVERY child + exact shared right edge
+   ========================================================================== */
+
+/* Do not use the old one-off elbow on the wrapper. Each child owns a branch. */
+.bd-subwrap::after {
+  display: none !important;
+}
+
+/* The trunk sits in the 26px hierarchy gutter. */
+.bd-subwrap::before {
+  left: 12px !important;
+  top: 0 !important;
+  bottom: 18px !important;
+}
+
+/* Every shot/subitem gets a horizontal branch from the trunk into the row. */
+.bd-tree-child {
+  position: relative;
+}
+.bd-tree-child::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  transform: translateY(-1px);
+  background: var(--ashley-orange);
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* The wrapper's left padding is hierarchy space only. The child table itself
+   keeps the SAME exact shared pixel width as the parent. This is intentional:
+   the child therefore extends 26px farther to the right, and sharedTableWidth
+   in TSX sets BOTH tables to the widest natural column total. No blank strip. */
+.bd-subwrap {
+  width: max-content !important;
+  min-width: 100% !important;
+  padding: 6px 0 9px 26px !important;
+}
+.bd-sub {
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Undo previous percentage-width overrides. Exact width is supplied inline by
+   ShortlistBoard.tsx from sharedTableWidth. */
+.bd-table-lock,
+.bd-head,
+.bd-parent,
+.bd-subhead,
+.bd-subrow {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .bd-subwrap {
+    padding-left: 20px !important;
+  }
+  .bd-tree-child::before {
+    left: -11px;
+    width: 11px;
+  }
+}
+
+/* ---- Branch visibility correction ----------------------------------------
+   Each generated child row now carries .bd-tree-child. Allow the branch to
+   protrude into the hierarchy gutter instead of being clipped by the row. */
+.bd-sub {
+  overflow: visible !important;
+}
+.bd-subrow.bd-tree-child,
+.bd-add.bd-tree-child {
+  overflow: visible !important;
+  isolation: isolate;
+}
+.bd-subrow.bd-tree-child::before,
+.bd-add.bd-tree-child::before {
+  display: block !important;
+  content: "" !important;
+  position: absolute;
+  left: -14px !important;
+  top: 50% !important;
+  width: 14px !important;
+  height: 2px !important;
+  transform: translateY(-1px);
+  background: var(--ashley-orange) !important;
+  z-index: 30 !important;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .bd-subrow.bd-tree-child::before,
+  .bd-add.bd-tree-child::before {
+    left: -11px !important;
+    width: 11px !important;
+  }
+}
+
+/* ========================================================================== 
+   Sticky-header occlusion fix
+   While the board scrolls vertically, child rows/connectors must never paint
+   through the sticky parent header. Give sticky layers opaque backgrounds and
+   a stacking order above every tree connector/cell.
+   ========================================================================== */
+.bd-head {
+  z-index: 120 !important;
+  background: var(--sand) !important;
+  isolation: isolate;
+}
+.bd-head .bd-cell,
+.bd-head .bd-sticky0,
+.bd-head .bd-sticky1 {
+  z-index: 121 !important;
+  background: var(--sand) !important;
+}
+
+/* Expanded child header stays under the main parent header, but over child rows. */
+.bd-subhead {
+  position: sticky;
+  top: 38px;
+  z-index: 100 !important;
+  background: var(--sand) !important;
+  isolation: isolate;
+}
+.bd-subhead .bd-cell,
+.bd-subhead .bd-sub-edit-head,
+.bd-subhead .bd-sticky-sub {
+  z-index: 101 !important;
+  background: var(--sand) !important;
+}
+
+/* Connectors stay behind both sticky headers. */
+.bd-subwrap::before,
+.bd-subrow.bd-tree-child::before,
+.bd-add.bd-tree-child::before,
+.bd-parent.open .bd-sticky0::after {
+  z-index: 20 !important;
+}
+.bd-subrow {
+  z-index: 10;
+}
+
+/* Solid mask immediately beneath the main header prevents a 1px anti-alias
+   seam from showing orange connector/text as rows pass underneath it. */
+.bd-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* ========================================================================== 
+   Sticky gap mask
+   The child table header is sticky below the parent header. During vertical
+   scrolling there must be NO transparent band between those two layers where
+   the moving shot rows can show through.
+   ========================================================================== */
+.bd-head {
+  --parent-sticky-h: 38px;
+}
+.bd-subhead {
+  top: var(--parent-sticky-h, 38px) !important;
+  margin-top: 0 !important;
+}
+/* Extend the child header background upward to meet the parent header exactly. */
+.bd-subhead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 8px;
+  background: var(--sand);
+  z-index: -1;
+  pointer-events: none;
+}
+/* The table's normal subwrap top padding is useful when stationary, but the
+   sticky layer itself must cover that padding while rows pass behind it. */
+.bd-subhead {
+  box-shadow: 0 -8px 0 var(--sand), 0 2px 0 var(--line);
+}
+/* Moving row content/connectors never outrank either sticky header. */
+.bd-subrow,
+.bd-subrow .bd-cell,
+.bd-tree-child,
+.bd-tree-child::before,
+.bd-subwrap::before {
+  z-index: 5 !important;
+}
+.bd-subhead,
+.bd-subhead .bd-cell {
+  z-index: 110 !important;
+}
+.bd-head,
+.bd-head .bd-cell {
+  z-index: 130 !important;
+}
